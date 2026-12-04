@@ -125,13 +125,15 @@ enum TokenCatalog {
             kind: .color(light: \.background, dark: \.backgroundDark, seed: ThemeTuning.backgroundSeed), drives: []),
         Token(
             key: "foreground", title: "Foreground", group: .color,
-            kind: .color(light: \.foreground, dark: \.foregroundDark, seed: ThemeTuning.foregroundSeed), drives: []),
+            kind: .color(light: \.foreground, dark: \.foregroundDark, seed: ThemeTuning.foregroundSeed),
+            drives: ["foreground"]),
         Token(
             key: "secondaryForeground", title: "Secondary foreground", group: .color,
             kind: .color(
                 light: \.secondaryForeground, dark: \.secondaryForegroundDark,
                 seed: ThemeTuning.secondaryForegroundSeed),
-            drives: []),
+            // `tone` reads the two text colours to know that the root applied them.
+            drives: ["secondaryForeground"]),
         Token(
             key: "fontDesign", title: "Font design", group: .type,
             kind: .choice(ThemeTuning.FontDesign.allCases.map(\.title), index: \.fontDesignIndex), drives: []),

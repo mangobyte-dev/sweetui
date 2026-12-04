@@ -6,7 +6,9 @@ import SweetUIFoundations
 /// stands in a stack or a scroll view, lays its rows side by side as well, and takes a tone.
 ///
 /// Each view of the content is one row. A row that acts is a `Button` or a `NavigationLink`
-/// with ``SwiftUI/View/registryListGroupRowButton()``: the whole row is then the target.
+/// with ``SwiftUI/View/registryListGroupRowButton()``: the whole row is then the target. Give
+/// a row that performs an action the tint (`.foregroundStyle(.tint)`), as a button in a `List`
+/// has. A row that opens a page keeps the primary colour and shows a chevron at its far end.
 public struct ListGroup<Header: View, Content: View, Footer: View>: View {
     @Environment(\.registryTheme) private var theme
     @Environment(\.registryTonePalette) private var palette
@@ -214,6 +216,7 @@ private struct ListGroupPreview: View {
                     Label("A row that acts", systemImage: "arrow.forward")
                 }
                 .registryListGroupRowButton()
+                .foregroundStyle(.tint)
             } header: {
                 Text("Featured")
             } footer: {

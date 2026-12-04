@@ -121,9 +121,9 @@
     },
     "ListGroup.swift": {
       "base": "bases/79d9b28435372e05188cf849cbd961731eb56581c41ce1760f42b12cb4d9c322.base",
-      "installedDigest": "sha256:5aa45e6655da64169b8441de437668eea2d0d2a7e58e5ca2556fa555d5ba6b48",
+      "installedDigest": "sha256:eb2606fb30b157fb2f5e8ca12e0fdedc5efc7e4709915a8a715f40100e02c82e",
       "item": "list-group",
-      "sourceDigest": "sha256:5aa45e6655da64169b8441de437668eea2d0d2a7e58e5ca2556fa555d5ba6b48",
+      "sourceDigest": "sha256:eb2606fb30b157fb2f5e8ca12e0fdedc5efc7e4709915a8a715f40100e02c82e",
       "version": "0.1.0"
     },
     "MacroProgress.swift": {
@@ -814,9 +814,9 @@
     },
     "RegistryTone.swift": {
       "base": "bases/ecac3f3614ab4cfaa6421f408e6eadc4afe3b06f17b2a5e966c39b8e21558a5b.base",
-      "installedDigest": "sha256:461506fff304408ce54a6d4978b61aef06a9f48f9b2a9d735e83f2f5c0f7d575",
+      "installedDigest": "sha256:86fad2aa6b6781ad2e1f4ee03be8ada07942627f186f628686b2eb0c557cd3ca",
       "item": "tone",
-      "sourceDigest": "sha256:461506fff304408ce54a6d4978b61aef06a9f48f9b2a9d735e83f2f5c0f7d575",
+      "sourceDigest": "sha256:86fad2aa6b6781ad2e1f4ee03be8ada07942627f186f628686b2eb0c557cd3ca",
       "version": "0.1.0"
     },
     "SettingsSection.swift": {

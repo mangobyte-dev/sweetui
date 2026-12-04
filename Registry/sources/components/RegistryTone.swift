@@ -66,7 +66,13 @@ public extension RegistryTone {
             )
         case .secondary:
             RegistryToneStyle(
-                content: AnyShapeStyle(.secondary),
+                // A theme that sets both text colours gives the secondary level its own colour
+                // at the root, and the content keeps that colour. With no such colour the
+                // secondary level of the system is too light on the soft fill, so the content
+                // is the primary level at 60 %.
+                content: theme.foreground != nil && theme.secondaryForeground != nil
+                    ? AnyShapeStyle(.secondary)
+                    : AnyShapeStyle(HierarchicalShapeStyle.primary.opacity(0.6)),
                 softFill: AnyShapeStyle(theme.surface),
                 stroke: AnyShapeStyle(theme.border),
                 solidFill: AnyShapeStyle(.secondary),

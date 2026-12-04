@@ -156,12 +156,19 @@
   positive, negative, warning, info. One word gives one colour on a badge, a card, and a list
   group, and `registryForeground(_:)` gives it to text and symbols. `RegistryTonePalette` holds the
   warning and info colours; set it once at the root with `registryTonePalette(_:)`. A tone needs a
-  word or a symbol beside it: colour is never the only sign.
+  word or a symbol beside it: colour is never the only sign. Text in a hue is the hue mixed with
+  the primary colour. Text in the secondary tone is the theme's secondary colour when the theme
+  sets both text colours, and the primary level at 60 % in every other case: the secondary level
+  of the system has 3.56 to 1 on the soft fill in light mode, and the primary level at 60 % has
+  6.54 to 1 (measured on the captures of `badge`). `tone` reads the two text colours for that
+  choice, so the `foreground` and `secondaryForeground` tokens of the design surface now drive
+  the item fields of the same names.
 - `list-group` 0.1.0: `ListGroup { } header: { } footer: { }` puts rows in one outline with a drawn
   rule between each two, a header band above them and a footer band below them. `ListGroup(.horizontal)`
   lays the rows side by side at one height, and `registryTone(_:)` tints the header band and the
   outline. `registryListGroupRowButton()` makes a `Button` or a `NavigationLink` fill its row, at
-  least 44 pt high. iOS draws this grouping only inside a `List` or a `Form`.
+  least 44 pt high. A row that performs an action takes the tint from its caller
+  (`.foregroundStyle(.tint)`). iOS draws this grouping only inside a `List` or a `Form`.
 
 ### Changed
 

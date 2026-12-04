@@ -42,6 +42,7 @@ ListGroup {
     }
     Button("A row that acts") {}
         .registryListGroupRowButton()
+        .foregroundStyle(.tint)
 } header: {
     Text("Featured")
 }

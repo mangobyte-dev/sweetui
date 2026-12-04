@@ -399,7 +399,7 @@ enum RegistryCatalogManifest {
             kind: "component",
             version: "0.1.0",
             description: "Rows in one outline, a rule between each two; header and footer bands; stacked or side by side; takes a tone. iOS: no list group outside List.",
-            usage: "ListGroup {\n    Text(\"An item\")\n    LabeledContent(\"A second item\") {\n        Text(\"14\").registryBadge(.accent, style: .solid)\n    }\n    Button(\"A row that acts\") {}\n        .registryListGroupRowButton()\n} header: {\n    Text(\"Featured\")\n}\n\nListGroup(.horizontal) {\n    Text(\"An item\")\n    Text(\"A second item\")\n}",
+            usage: "ListGroup {\n    Text(\"An item\")\n    LabeledContent(\"A second item\") {\n        Text(\"14\").registryBadge(.accent, style: .solid)\n    }\n    Button(\"A row that acts\") {}\n        .registryListGroupRowButton()\n        .foregroundStyle(.tint)\n} header: {\n    Text(\"Featured\")\n}\n\nListGroup(.horizontal) {\n    Text(\"An item\")\n    Text(\"A second item\")\n}",
             dependencies: ["tone", "badge"],
             tags: ["list", "group", "rows", "container", "section"]
         ),
