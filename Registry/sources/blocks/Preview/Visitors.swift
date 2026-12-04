@@ -25,7 +25,7 @@ public struct Visitors: View {
                 Text("Visitors")
                 Spacer()
                 Text("\(trend, format: trendStyle) vs last month")
-                    .registryBadge(trend >= 0 ? .secondary : .destructive)
+                    .registryBadge(trend >= 0 ? .secondary : .negative)
             }
         }
         .groupBoxStyle(.registryCard)

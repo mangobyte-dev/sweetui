@@ -41,9 +41,9 @@ PreviewWall02()
 ## Details
 
 - Kind: block
-- Version: 0.3.1
+- Version: 0.3.2
 - Platforms: iOS 26.0+
-- Installs in order: [card](card.md) 0.2.1, [input](input.md) 0.5.1, [field](field.md) 0.1.2, [button](button.md) 0.5.2, [avatar](avatar.md) 0.2.1, [separator](separator.md) 0.2.1, [badge](badge.md) 0.3.2, [item](item.md) 0.2.2, [chart](chart.md) 0.1.3, [input-group](input-group.md) 0.2.1, [toggle](toggle.md) 0.2.1, [toggle-group](toggle-group.md) 0.2.1, [empty](empty.md) 0.1.1, [accordion](accordion.md) 0.2.2, [skeleton](skeleton.md) 0.2.2, [checkbox](checkbox.md) 0.3.2, [breadcrumb](breadcrumb.md) 0.1.2, [select](select.md) 0.2.1, [textarea](textarea.md) 0.4.1, [progress](progress.md) 0.2.1, [table](table.md) 0.1.1, [combobox](combobox.md) 0.1.1, [spinner](spinner.md) 0.2.1, [preview-02](preview-02.md) 0.3.1
+- Installs in order: [tone](tone.md) 0.1.0, [card](card.md) 0.3.0, [input](input.md) 0.5.1, [field](field.md) 0.1.2, [button](button.md) 0.5.2, [avatar](avatar.md) 0.2.1, [separator](separator.md) 0.2.1, [badge](badge.md) 0.4.0, [item](item.md) 0.2.3, [chart](chart.md) 0.1.3, [input-group](input-group.md) 0.2.1, [toggle](toggle.md) 0.2.1, [toggle-group](toggle-group.md) 0.2.1, [empty](empty.md) 0.1.1, [accordion](accordion.md) 0.2.2, [skeleton](skeleton.md) 0.2.2, [checkbox](checkbox.md) 0.3.2, [breadcrumb](breadcrumb.md) 0.1.2, [select](select.md) 0.2.1, [textarea](textarea.md) 0.4.1, [progress](progress.md) 0.2.1, [table](table.md) 0.1.1, [combobox](combobox.md) 0.1.1, [spinner](spinner.md) 0.2.1, [preview-02](preview-02.md) 0.3.2
 - Accessibility contract:
   - 35 cards, one wall; regular: adaptive grid; compact: plain-non-lazy-VStack, all off-screen too (capture-route audit).
   - Every control: accessibility-label; SF-Symbol hidden; no unlabeled control (buttons, images, switches, fields, sliders, menus, pickers).

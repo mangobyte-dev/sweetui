@@ -1,7 +1,7 @@
 {
   "$schema": "../schema.json",
   "schemaVersion": 1,
-  "version": "0.3.1",
+  "version": "0.3.2",
   "name": "preview-02",
   "kind": "block",
   "description": "Theme wall: 35 cards, registry + native; adaptive grid, compact one-column.",
@@ -173,7 +173,8 @@
     "progress",
     "table",
     "combobox",
-    "spinner"
+    "spinner",
+    "tone"
   ],
   "packageDependencies": [
     {

@@ -32,7 +32,7 @@ public struct SleepReport: View {
                 stats
 
                 HStack {
-                    Text("Good").registryBadge(.outline)
+                    Text("Good").registryBadge(.neutral, style: .outline)
                     Spacer()
                     Button("Details") {}
                         .buttonStyle(.registryOutline)

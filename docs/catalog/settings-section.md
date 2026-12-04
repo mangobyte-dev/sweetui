@@ -2,7 +2,7 @@
 
 # settings-section
 
-Composes select, separator, button; structure, separators, messages, caller-owned toggle/picker/action rows.
+Composes list-group, select, button; title and footer bands, row messages, caller-owned toggle/picker/action rows.
 
 ![settings-section preview](../images/items/settings-section-light.png)
 
@@ -69,14 +69,14 @@ SettingsSection(
 ## Details
 
 - Kind: block
-- Version: 0.1.2
+- Version: 0.2.0
 - Platforms: iOS 26.0+
-- Installs in order: [select](select.md) 0.2.1, [separator](separator.md) 0.2.1, [button](button.md) 0.5.2, [settings-section](settings-section.md) 0.1.2
+- Installs in order: [select](select.md) 0.2.1, [button](button.md) 0.5.2, [tone](tone.md) 0.1.0, [badge](badge.md) 0.4.0, [list-group](list-group.md) 0.1.0, [settings-section](settings-section.md) 0.2.0
 - Accessibility contract:
   - Section title: header trait; rotor jumps sections.
   - Rows: native semantics, not hidden/renamed; name = label. `.labelsHidden()` label MUST get explicit label.
   - settingsRowDisabled = native .disabled; dims via style, VoiceOver: dimmed. Description/explanation: contrast, outside-subtree.
   - Disabled explanation: under-control static-text, not a hint. Enabled+explanation: unrepresentable, cleared-when-enabled.
   - Row order: control, description, explanation, footer; follows declaration order (VoiceOver, Full-Keyboard-Access).
-  - System styles (.headline/.footnote), 44pt row-height, no fixed-heights: Dynamic Type/RTL reflow. No rotor-grouping (`accessibilityElement-children-contain`); controls stay own-elements.
+  - System styles (.subheadline/.footnote), 44pt row-height, no fixed-heights: Dynamic Type/RTL reflow. No rotor-grouping (`accessibilityElement-children-contain`); controls stay own-elements.
 - Source: [sources/blocks/SettingsSection.swift](../../Registry/sources/blocks/SettingsSection.swift), with the `Settings Section` Xcode preview

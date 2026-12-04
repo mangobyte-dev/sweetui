@@ -1,0 +1,59 @@
+{
+  "$schema": "../schema.json",
+  "schemaVersion": 1,
+  "version": "0.1.0",
+  "name": "tone",
+  "kind": "component",
+  "description": "Semantic tones (neutral, secondary, accent, positive, negative, warning, info): one word, one colour on badge, card, list-group; colours text and symbols.",
+  "usage": "Label(\"Completed\", systemImage: \"checkmark.seal\")\n    .registryForeground(.positive)\n\nLabel(\"Check the card\", systemImage: \"exclamationmark.triangle\")\n    .registryForeground(.warning)\n    .registryTonePalette(RegistryTonePalette(warning: .orange, info: .blue))",
+  "files": [
+    {
+      "source": "sources/components/RegistryTone.swift",
+      "target": "RegistryTone.swift"
+    }
+  ],
+  "registryDependencies": [],
+  "packageDependencies": [
+    {
+      "package": "SweetUI",
+      "product": "SweetUIFoundations",
+      "requirement": "0.x",
+      "sourceURL": "https://github.com/mangobyte-dev/sweetui.git",
+      "swiftPM": {
+        "kind": "upToNextMinor",
+        "minimumVersion": "0.5.0"
+      }
+    }
+  ],
+  "platforms": [
+    {
+      "name": "iOS",
+      "minimumVersion": "26.0"
+    }
+  ],
+  "tags": [
+    "tone",
+    "semantic",
+    "color",
+    "status",
+    "foreground"
+  ],
+  "aliases": [
+    "semantic-color",
+    "status-color",
+    "variant"
+  ],
+  "accessibility": [
+    "A tone needs a word or a symbol: colour is never the only sign.",
+    "Hue content mixes with the primary colour: contrast holds in light and dark.",
+    "Receiver keeps its native semantics and its text styles."
+  ],
+  "preview": {
+    "source": "sources/components/RegistryTone.swift",
+    "name": "Tone",
+    "screenshots": [
+      "docs/images/items/tone-light.png",
+      "docs/images/items/tone-dark.png"
+    ]
+  }
+}

@@ -1,18 +1,20 @@
 {
   "$schema": "../schema.json",
   "schemaVersion": 1,
-  "version": "0.3.2",
+  "version": "0.4.0",
   "name": "badge",
   "kind": "component",
-  "description": "Primary, secondary, outline, positive, destructive: Text/Label treatments.",
-  "usage": "Text(\"New\")\n    .registryBadge()\n\nLabel(\"Completed\", systemImage: \"checkmark.circle.fill\")\n    .registryBadge(.positive)",
+  "description": "Pill badge in a tone: soft, solid, outline; controlSize sets the size.",
+  "usage": "Text(\"Draft\")\n    .registryBadge()\n\nLabel(\"Completed\", systemImage: \"checkmark.seal\")\n    .registryBadge(.positive)\n\nText(\"14\")\n    .registryBadge(.accent, style: .solid)",
   "files": [
     {
       "source": "sources/components/RegistryBadge.swift",
       "target": "RegistryBadge.swift"
     }
   ],
-  "registryDependencies": [],
+  "registryDependencies": [
+    "tone"
+  ],
   "packageDependencies": [
     {
       "package": "SweetUI",
@@ -51,11 +53,10 @@
     "verified"
   ],
   "accessibility": [
-    "One line, intrinsic width.",
-    "Preserves semantics, reading order.",
-    "System style; grows Dynamic Type.",
-    "Inherits layout direction; locale-aware.",
-    "Positive/destructive: same fill, differ hue; pair symbol, MUST NOT rely on color alone."
+    "Receiver keeps its native semantics.",
+    "A tone needs a word or a symbol: colour is never the only sign.",
+    "System text styles; grows with Dynamic Type; controlSize sets the size.",
+    "One line at its own width; never wraps."
   ],
   "preview": {
     "source": "sources/components/RegistryBadge.swift",

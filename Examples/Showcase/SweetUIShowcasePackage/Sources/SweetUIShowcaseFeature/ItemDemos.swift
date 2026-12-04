@@ -10,6 +10,8 @@ enum ItemDemos {
         switch name {
         case "badge": AnyView(BadgeDemo())
         case "badge-group": AnyView(BadgeGroupDemo())
+        case "list-group": AnyView(ListGroupDemo())
+        case "tone": AnyView(ToneDemo())
         case "button": AnyView(ButtonDemo())
         case "button-group": AnyView(ButtonGroupDemo())
         case "card": AnyView(CardDemo())

@@ -24,7 +24,7 @@ public struct ObservabilityCard: View {
                         .buttonStyle(.registry)
                         .controlSize(.small)
                     Spacer()
-                    Text("Warning").registryBadge(.secondary)
+                    Label("Warning", systemImage: "exclamationmark.triangle").registryBadge(.warning)
                 }
             }
         } label: {

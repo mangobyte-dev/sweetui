@@ -63,18 +63,21 @@ sweetui describe badge
 Output: name, kind, version, description, `Usage:`, `Signatures:`, accessibility notes, install order, requirements, file targets:
 
 ```text
-badge (component 0.3.2)
-Primary, secondary, outline, positive, destructive: Text/Label treatments.
+badge (component 0.4.0)
+Pill badge in a tone: soft, solid, outline; controlSize sets the size.
 
 Usage:
-  Text("New")
+  Text("Draft")
       .registryBadge()
 
-  Label("Completed", systemImage: "checkmark.circle.fill")
+  Label("Completed", systemImage: "checkmark.seal")
       .registryBadge(.positive)
+
+  Text("14")
+      .registryBadge(.accent, style: .solid)
 Signatures:
-  RegistryBadgeVariant: enum { case primary; case secondary; case outline; case positive; case destructive }
-  View: func registryBadge(_ variant: RegistryBadgeVariant = .primary) -> some View
+  RegistryBadgeStyle: enum { case soft; case solid; case outline }
+  View: func registryBadge(_ tone: RegistryTone = .neutral, style: RegistryBadgeStyle = .soft) -> some View
 ```
 
 `Signatures:` lists every public initializer, function, static member, and enum of the item's sources, one line each, prefixed with the owning type (`FieldGroup: init(...)`, `RegistryToast.Action: init(...)`, `ButtonStyle: static var registry`), with labels, types, defaults, and enum cases; the JSON payload carries them as `signatures`. `--source` prints each file's content; `--format json` returns MCP `describe_item` payload.
@@ -111,11 +114,14 @@ Initializer: content, bindings, actions, required accessibility input. Presentat
 Component, from `badge`:
 
 ```swift
-Text("New")
+Text("Draft")
     .registryBadge()
 
-Label("Completed", systemImage: "checkmark.circle.fill")
+Label("Completed", systemImage: "checkmark.seal")
     .registryBadge(.positive)
+
+Text("14")
+    .registryBadge(.accent, style: .solid)
 ```
 
 Block, from `activity-feed`:

@@ -36,16 +36,15 @@ public extension View {
 
 // MARK: - Section
 
-/// A source-owned settings block that renders titled section structure, spacing,
-/// separators, and accessibility around caller-provided native setting rows.
+/// A source-owned settings block that renders caller-provided native setting rows in a
+/// ``ListGroup``: the title is the header band, the footer is the footer band, and a rule
+/// stands between each two rows.
 ///
 /// The caller keeps every native control visible in `content` and owns every value
 /// through bindings. The block does not own a `ScrollView`, navigation container,
 /// or maximum width. Toggles default to `.toggleStyle(.switch)` container-wide;
 /// a row can restyle locally because the closer style wins.
 public struct SettingsSection<Content: View>: View {
-    @Environment(\.registryTheme) private var theme
-
     private let title: LocalizedStringResource
     private let footer: Text?
     private let content: Content
@@ -61,38 +60,27 @@ public struct SettingsSection<Content: View>: View {
     }
 
     public var body: some View {
-        VStack(alignment: .leading, spacing: theme.metrics.standardSpacing) {
-            Text(title)
-                .font(.headline)
-                .accessibilityAddTraits(.isHeader)
-
-            VStack(spacing: 0) {
-                Group(subviews: content) { subviews in
-                    ForEach(subviews) { subview in
-                        SettingsSectionRow(subview: subview)
-
-                        if subview.id != subviews.last?.id {
-                            Divider().registrySeparator()
-                        }
-                    }
+        ListGroup {
+            Group(subviews: content) { subviews in
+                ForEach(subviews) { subview in
+                    SettingsSectionRow(subview: subview)
                 }
             }
-            .toggleStyle(.switch)
-            .padding(.horizontal, theme.metrics.standardSpacing)
-            .registrySurface()
-
+        } header: {
+            Text(title)
+        } footer: {
             if let footer {
                 footer
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
             }
         }
+        .toggleStyle(.switch)
         .registryItem("settings-section")
     }
 }
 
 /// Private row chrome: renders one caller subview with its description and disabled
-/// explanation kept outside the disabled subtree so they stay fully legible.
+/// explanation kept outside the disabled subtree so they stay fully legible. The list
+/// group gives the row its insets.
 private struct SettingsSectionRow: View {
     @Environment(\.registryTheme) private var theme
 
@@ -116,7 +104,6 @@ private struct SettingsSectionRow: View {
                     .foregroundStyle(.secondary)
             }
         }
-        .padding(.vertical, theme.metrics.standardSpacing)
     }
 }
 

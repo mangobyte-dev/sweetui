@@ -82,15 +82,18 @@ Avatar(accessibilityLabel: Text("Unknown sender"))
 ```
 
 
-### badge (component 0.3.2)
+### badge (component 0.4.0)
 
 
 ```swift
-Text("New")
+Text("Draft")
     .registryBadge()
 
-Label("Completed", systemImage: "checkmark.circle.fill")
+Label("Completed", systemImage: "checkmark.seal")
     .registryBadge(.positive)
+
+Text("14")
+    .registryBadge(.accent, style: .solid)
 ```
 
 
@@ -166,16 +169,23 @@ ControlGroup {
 ```
 
 
-### card (component 0.2.1)
+### card (component 0.3.0)
 
 
 ```swift
 GroupBox {
     Text("Manage billing and renewal details from your account settings.")
 } label: {
-    Label("Subscription", systemImage: "creditcard.fill")
+    Label("Subscription", systemImage: "creditcard")
 }
 .groupBoxStyle(.registryCard)
+
+GroupBox {
+    Text("The payment did not go through.")
+} label: {
+    Label("Payment failed", systemImage: "xmark.octagon")
+}
+.groupBoxStyle(.registryCard(.negative))
 ```
 
 
@@ -361,7 +371,7 @@ InputGroup {
 ```
 
 
-### item (component 0.2.2)
+### item (component 0.2.3)
 
 
 ```swift
@@ -371,7 +381,7 @@ ItemRow(
 ) {
     Avatar(initials: "ST", accessibilityLabel: Text("Statements"))
 } accessory: {
-    Text("New").registryBadge()
+    Text("New").registryBadge(.accent)
 }
 
 // Media only: the bare trailing closure is the media; name accessory: to add a trailing accessory.
@@ -402,6 +412,28 @@ Label("Account settings", systemImage: "person.crop.circle")
 
 Label("Continue", systemImage: "chevron.forward")
     .labelStyle(.registryTrailingIcon)
+```
+
+
+### list-group (component 0.1.0)
+
+
+```swift
+ListGroup {
+    Text("An item")
+    LabeledContent("A second item") {
+        Text("14").registryBadge(.accent, style: .solid)
+    }
+    Button("A row that acts") {}
+        .registryListGroupRowButton()
+} header: {
+    Text("Featured")
+}
+
+ListGroup(.horizontal) {
+    Text("An item")
+    Text("A second item")
+}
 ```
 
 
@@ -634,6 +666,19 @@ ControlGroup {
 ```
 
 
+### tone (component 0.1.0)
+
+
+```swift
+Label("Completed", systemImage: "checkmark.seal")
+    .registryForeground(.positive)
+
+Label("Check the card", systemImage: "exclamationmark.triangle")
+    .registryForeground(.warning)
+    .registryTonePalette(RegistryTonePalette(warning: .orange, info: .blue))
+```
+
+
 ### transaction-row (component 0.5.1)
 
 
@@ -838,7 +883,7 @@ NutritionOverview(
 ```
 
 
-### preview (block 0.3.1)
+### preview (block 0.3.2)
 
 
 ```swift
@@ -846,7 +891,7 @@ PreviewWall()
 ```
 
 
-### preview-02 (block 0.3.1)
+### preview-02 (block 0.3.2)
 
 
 ```swift
@@ -880,7 +925,7 @@ Questionnaire(
 ```
 
 
-### settings-section (block 0.1.2)
+### settings-section (block 0.2.0)
 
 
 ```swift

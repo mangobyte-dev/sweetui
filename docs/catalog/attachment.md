@@ -63,7 +63,7 @@ AttachmentRow(
 - Kind: component
 - Version: 0.1.2
 - Platforms: iOS 26.0+
-- Installs in order: [avatar](avatar.md) 0.2.1, [separator](separator.md) 0.2.1, [badge](badge.md) 0.3.2, [item](item.md) 0.2.2, [progress](progress.md) 0.2.1, [button](button.md) 0.5.2, [attachment](attachment.md) 0.1.2
+- Installs in order: [avatar](avatar.md) 0.2.1, [separator](separator.md) 0.2.1, [tone](tone.md) 0.1.0, [badge](badge.md) 0.4.0, [item](item.md) 0.2.3, [progress](progress.md) 0.2.1, [button](button.md) 0.5.2, [attachment](attachment.md) 0.1.2
 - Accessibility contract:
   - State text: percent, Processing, failure, Uploaded; MUST NOT rely on color/bar.
   - VoiceOver skips percent; bar reports it.

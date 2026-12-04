@@ -2,7 +2,7 @@
 
 # card
 
-Styles GroupBox: bordered surface, adaptive label, content spacing.
+Styles GroupBox: label as header band, content as body, one outline; a tone tints header and outline.
 
 ![card preview](../images/items/card-light.png)
 
@@ -38,20 +38,27 @@ Verify the install by building the consuming target for an iOS Simulator destina
 GroupBox {
     Text("Manage billing and renewal details from your account settings.")
 } label: {
-    Label("Subscription", systemImage: "creditcard.fill")
+    Label("Subscription", systemImage: "creditcard")
 }
 .groupBoxStyle(.registryCard)
+
+GroupBox {
+    Text("The payment did not go through.")
+} label: {
+    Label("Payment failed", systemImage: "xmark.octagon")
+}
+.groupBoxStyle(.registryCard(.negative))
 ```
 
 ## Details
 
 - Kind: component
-- Version: 0.2.1
+- Version: 0.3.0
 - Platforms: iOS 26.0+
-- Registry dependencies: none
+- Installs in order: [tone](tone.md) 0.1.0, [card](card.md) 0.3.0
 - Accessibility contract:
-  - Preserves reading order (label, content).
-  - System styles; grows Dynamic Type.
-  - Leading alignment follows layout direction.
-  - No interaction/selection added.
+  - Reading order: header, then body; the header reads as a heading.
+  - A tone needs a symbol or a word in the label: colour is never the only sign.
+  - System text styles; grows with Dynamic Type.
+  - Leading alignment follows layout direction; no interaction added.
 - Source: [sources/components/RegistryCardStyle.swift](../../Registry/sources/components/RegistryCardStyle.swift), with the `Card` Xcode preview

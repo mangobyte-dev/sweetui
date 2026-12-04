@@ -2,7 +2,7 @@
 
 # SweetUI catalog
 
-77 items you copy into your app and own. Install the `sweetui` tool with `brew install mangobyte-dev/tap/sweetui`; it fetches the pinned registry snapshot on first use, and `--registry <path to a clone>` points it at a checkout instead. Components and blocks install with one command:
+79 items you copy into your app and own. Install the `sweetui` tool with `brew install mangobyte-dev/tap/sweetui`; it fetches the pinned registry snapshot on first use, and `--registry <path to a clone>` points it at a checkout instead. Components and blocks install with one command:
 
 ```sh
 sweetui install <name> --destination Sources/YourFeature/Components
@@ -23,10 +23,10 @@ Compositions of components. Installing one installs its whole closure
 - [preview](preview.md): Theme wall: 33 cards, registry + native; adaptive grid, compact one-column.
 - [preview-02](preview-02.md): Theme wall: 35 cards, registry + native; adaptive grid, compact one-column.
 - [questionnaire](questionnaire.md): Composes field, checkbox, textarea, progress, button, card; drives choice, freeform, skippable steps.
-- [settings-section](settings-section.md): Composes select, separator, button; structure, separators, messages, caller-owned toggle/picker/action rows.
+- [settings-section](settings-section.md): Composes list-group, select, button; title and footer bands, row messages, caller-owned toggle/picker/action rows.
 - [signup-form](signup-form.md): Composes input, button, card, checkbox; caller owns fields, validation, terms, submission state.
 
-## Components (40)
+## Components (42)
 
 One installable style, modifier, or view each
 
@@ -34,13 +34,13 @@ One installable style, modifier, or view each
 - [alert](alert.md): Inline alert: informational, positive, destructive; optional caller actions.
 - [attachment](attachment.md): Row: square media, name, detail, caller actions. States: idle, uploading, processing, failed, completed.
 - [avatar](avatar.md): Identity image, circular; initials/symbol fallback. Sizes via controlSize; needs label.
-- [badge](badge.md): Primary, secondary, outline, positive, destructive: Text/Label treatments.
+- [badge](badge.md): Pill badge in a tone: soft, solid, outline; controlSize sets the size.
 - [badge-group](badge-group.md): Related facts joined in one outline, a drawn rule between each two; controlSize sets the size. iOS: no native badge group.
 - [breadcrumb](breadcrumb.md): Horizontal nav trail: chevron separators, current page; overflow holds excess crumbs. iOS: no native breadcrumb.
 - [bubble](bubble.md): Wraps text: incoming, outgoing, muted; aligns with message row.
 - [button](button.md): Styles SwiftUI buttons: shadcn-inspired variants; preserves roles, sizing.
 - [button-group](button-group.md): ControlGroup: buttons side by side, one variant; keeps roles, labels.
-- [card](card.md): Styles GroupBox: bordered surface, adaptive label, content spacing.
+- [card](card.md): Styles GroupBox: label as header band, content as body, one outline; a tone tints header and outline.
 - [chart](chart.md): Styles Swift Charts to theme: accent palette, theme grid, footnote axis, legend; bar/line/area/pie.
 - [checkbox](checkbox.md): Styles Toggle as checkbox; preserves binding, label, state.
 - [combobox](combobox.md): Searchable single-selection: search field, filtered list, binding-driven selection, native empty state.
@@ -53,6 +53,7 @@ One installable style, modifier, or view each
 - [item](item.md): Composes content row: media, title, description, accessory; selection at call site.
 - [kbd](kbd.md): Styles Text as a keycap for shortcuts.
 - [label](label.md): Controls Label icon placement with semantic spacing.
+- [list-group](list-group.md): Rows in one outline, a rule between each two; header and footer bands; stacked or side by side; takes a tone. iOS: no list group outside List.
 - [macro-progress](macro-progress.md): Nutrition progress via ProgressView.
 - [marker](marker.md): Marker style: note, status, separator variants (system line, delivery pill, date rule).
 - [message](message.md): One turn: optional author/timestamp header, bubble content, status line, side alignment.
@@ -68,6 +69,7 @@ One installable style, modifier, or view each
 - [toast](toast.md): Transient status toast: informational, positive, destructive; optional action; swipe/tap/timed dismissal.
 - [toggle](toggle.md): Button treatment, Toggle.
 - [toggle-group](toggle-group.md): Toggle treatment, ControlGroup.
+- [tone](tone.md): Semantic tones (neutral, secondary, accent, positive, negative, warning, info): one word, one colour on badge, card, list-group; colours text and symbols.
 - [transaction-row](transaction-row.md): Transaction content; caller Button selects.
 - [validated-input](validated-input.md): Text field with floating label, rounded border by focus and validity, rules checked while typing and on blur.
 

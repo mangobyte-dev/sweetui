@@ -35,7 +35,7 @@ extension Commands {
           ["public struct RegistryButtonStyle: ButtonStyle"], "struct RegistryButton: View"
         ),
         (
-          "badge", ["badge"], "RegistryBadge.swift", ["func registryBadge("],
+          "badge", ["tone", "badge"], "RegistryBadge.swift", ["func registryBadge("],
           "struct RegistryBadge: View"
         ),
         (
@@ -47,7 +47,7 @@ extension Commands {
           ], "struct RegistryButtonGroup: View"
         ),
         (
-          "card", ["card"], "RegistryCardStyle.swift",
+          "card", ["tone", "card"], "RegistryCardStyle.swift",
           ["public struct RegistryCardStyle: GroupBoxStyle"], "struct RegistryCard: View"
         ),
       ] {
@@ -126,7 +126,7 @@ extension Commands {
       let registry = try Registry(root: repositoryRoot)
       let kinds = registry.items.mapValues { $0["kind"].text }
       #expect(Set(kinds.filter { $0.value == "recipe" }.keys) == recipeNames)
-      #expect(kinds.values.filter { $0 == "component" }.count == 40)
+      #expect(kinds.values.filter { $0 == "component" }.count == 42)
       #expect(kinds.values.filter { $0 == "block" }.count == 11)
     }
   }
@@ -191,12 +191,12 @@ extension Commands {
     // The accent reaches items indirectly: the registryTheme modifier applies it as the
     // subtree tint, and items read the tint.
     let contract: [String: (String, [String])] = [
-      "accent": ("TintShapeStyle()", ["badge", "button"]),
+      "accent": ("TintShapeStyle()", ["tone", "button"]),
       "onAccent": ("theme.onAccent", ["button", "auth-form"]),
-      "surface": ("theme.surface", ["badge", "input"]),
-      "border": ("theme.border", ["badge", "separator"]),
-      "positive": ("theme.positive", ["badge", "progress"]),
-      "negative": ("theme.negative", ["badge", "button"]),
+      "surface": ("theme.surface", ["tone", "input"]),
+      "border": ("theme.border", ["tone", "separator"]),
+      "positive": ("theme.positive", ["tone", "progress"]),
+      "negative": ("theme.negative", ["tone", "button"]),
       "disabledOpacity": (
         "theme.disabledOpacity", ["button", "checkbox", "input", "select", "textarea"]
       ),
@@ -210,9 +210,9 @@ extension Commands {
         "theme.metrics.borderWidth", ["badge", "button", "checkbox", "input", "select", "textarea"]
       ),
       "emphasizedBorderWidth": ("theme.metrics.emphasizedBorderWidth", ["input", "textarea"]),
-      "compactRadius": ("theme.metrics.compactRadius", ["badge", "checkbox"]),
+      "compactRadius": ("theme.metrics.compactRadius", ["badge-group", "checkbox"]),
       "controlRadius": ("theme.metrics.controlRadius", ["button", "input", "select", "textarea"]),
-      "cardRadius": (".registrySurface()", ["card", "metric-card"]),
+      "cardRadius": ("theme.metrics.cardRadius", ["card", "list-group"]),
       "minimumHitSize": ("RegistryMetrics.minimumHitSize", ["button", "checkbox", "select"]),
     ]
     let foundations = try repositoryText("Sources/SweetUIFoundations/RegistryTheme.swift")
@@ -266,10 +266,10 @@ extension Commands {
         try registry.resolve("nutrition-overview"),
         ["metric-card", "macro-progress", "nutrition-overview"])
       expectNoDifference(
-        try registry.resolve("auth-form"), ["input", "button", "card", "auth-form"])
+        try registry.resolve("auth-form"), ["input", "button", "tone", "card", "auth-form"])
       expectNoDifference(
         try registry.resolve("settings-section"),
-        ["select", "separator", "button", "settings-section"])
+        ["select", "button", "tone", "badge", "list-group", "settings-section"])
       // A copy that drops autofill content types, the error announcement, or the submit
       // guard would still render but silently lose what the block standardizes.
       let auth = try previewSource(registry, "auth-form")
@@ -283,10 +283,14 @@ extension Commands {
       // a hint that double-announces, and the block declares no state of its own.
       let settings = try previewSource(registry, "settings-section")
       for marker in [
-        ".toggleStyle(.switch)", ".accessibilityAddTraits(.isHeader)", "Group(subviews: content)",
-        "Divider().registrySeparator()", "@Entry var settingsRowDescription",
-        "isDisabled ? explanation : nil",
+        ".toggleStyle(.switch)", "ListGroup {", "Group(subviews: content)",
+        "@Entry var settingsRowDescription", "isDisabled ? explanation : nil",
       ] { #expect(settings.contains(marker), "\(marker)") }
+      // The section's title band and the rules between its rows come from list-group.
+      let listGroup = try previewSource(registry, "list-group")
+      for marker in [".accessibilityAddTraits(.isHeader)", "if row.id != rows.first?.id"] {
+        #expect(listGroup.contains(marker), "\(marker)")
+      }
       #expect(!settings.contains("accessibilityHint"))
       #expect(!settings.components(separatedBy: "#if DEBUG")[0].contains("@State private"))
     }
@@ -392,7 +396,7 @@ extension Commands {
         try local.write(to: URL(fileURLWithPath: target))
         #expect(
           try installer.update("badge", destination: destination).map(\.status.rawValue)
-            == ["locally-modified"])
+            == ["unchanged", "locally-modified"])
         func record() throws -> JSON {
           try JSON.read(fileData(destination + "/.sweetui/receipt.json"))["files"][
             "RegistryBadge.swift"]

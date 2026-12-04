@@ -91,10 +91,10 @@ enum RegistryCatalogManifest {
         CatalogEntry(
             name: "badge",
             kind: "component",
-            version: "0.3.2",
-            description: "Primary, secondary, outline, positive, destructive: Text/Label treatments.",
-            usage: "Text(\"New\")\n    .registryBadge()\n\nLabel(\"Completed\", systemImage: \"checkmark.circle.fill\")\n    .registryBadge(.positive)",
-            dependencies: [],
+            version: "0.4.0",
+            description: "Pill badge in a tone: soft, solid, outline; controlSize sets the size.",
+            usage: "Text(\"Draft\")\n    .registryBadge()\n\nLabel(\"Completed\", systemImage: \"checkmark.seal\")\n    .registryBadge(.positive)\n\nText(\"14\")\n    .registryBadge(.accent, style: .solid)",
+            dependencies: ["tone"],
             tags: ["badge", "label", "status", "category", "modifier"]
         ),
         CatalogEntry(
@@ -154,10 +154,10 @@ enum RegistryCatalogManifest {
         CatalogEntry(
             name: "card",
             kind: "component",
-            version: "0.2.1",
-            description: "Styles GroupBox: bordered surface, adaptive label, content spacing.",
-            usage: "GroupBox {\n    Text(\"Manage billing and renewal details from your account settings.\")\n} label: {\n    Label(\"Subscription\", systemImage: \"creditcard.fill\")\n}\n.groupBoxStyle(.registryCard)",
-            dependencies: [],
+            version: "0.3.0",
+            description: "Styles GroupBox: label as header band, content as body, one outline; a tone tints header and outline.",
+            usage: "GroupBox {\n    Text(\"Manage billing and renewal details from your account settings.\")\n} label: {\n    Label(\"Subscription\", systemImage: \"creditcard\")\n}\n.groupBoxStyle(.registryCard)\n\nGroupBox {\n    Text(\"The payment did not go through.\")\n} label: {\n    Label(\"Payment failed\", systemImage: \"xmark.octagon\")\n}\n.groupBoxStyle(.registryCard(.negative))",
+            dependencies: ["tone"],
             tags: ["card", "group-box", "surface", "container", "style"]
         ),
         CatalogEntry(
@@ -370,10 +370,10 @@ enum RegistryCatalogManifest {
         CatalogEntry(
             name: "item",
             kind: "component",
-            version: "0.2.2",
+            version: "0.2.3",
             description: "Composes content row: media, title, description, accessory; selection at call site.",
-            usage: "ItemRow(\n    title: Text(\"Statement ready\"),\n    description: Text(\"August 2026\")\n) {\n    Avatar(initials: \"ST\", accessibilityLabel: Text(\"Statements\"))\n} accessory: {\n    Text(\"New\").registryBadge()\n}\n\n// Media only: the bare trailing closure is the media; name accessory: to add a trailing accessory.\nItemRow(title: Text(\"Mishmash Bakery\"), description: Text(\"Card payment\")) {\n    Avatar(initials: \"MB\", accessibilityLabel: Text(\"Mishmash Bakery\"))\n}",
-            dependencies: ["avatar", "separator", "badge"],
+            usage: "ItemRow(\n    title: Text(\"Statement ready\"),\n    description: Text(\"August 2026\")\n) {\n    Avatar(initials: \"ST\", accessibilityLabel: Text(\"Statements\"))\n} accessory: {\n    Text(\"New\").registryBadge(.accent)\n}\n\n// Media only: the bare trailing closure is the media; name accessory: to add a trailing accessory.\nItemRow(title: Text(\"Mishmash Bakery\"), description: Text(\"Card payment\")) {\n    Avatar(initials: \"MB\", accessibilityLabel: Text(\"Mishmash Bakery\"))\n}",
+            dependencies: ["avatar", "separator", "badge", "tone"],
             tags: ["item", "row", "list", "cell", "media", "shadcn"]
         ),
         CatalogEntry(
@@ -393,6 +393,15 @@ enum RegistryCatalogManifest {
             usage: "Label(\"Account settings\", systemImage: \"person.crop.circle\")\n    .labelStyle(.registry)\n\nLabel(\"Continue\", systemImage: \"chevron.forward\")\n    .labelStyle(.registryTrailingIcon)",
             dependencies: [],
             tags: ["label", "icon", "text", "alignment", "style"]
+        ),
+        CatalogEntry(
+            name: "list-group",
+            kind: "component",
+            version: "0.1.0",
+            description: "Rows in one outline, a rule between each two; header and footer bands; stacked or side by side; takes a tone. iOS: no list group outside List.",
+            usage: "ListGroup {\n    Text(\"An item\")\n    LabeledContent(\"A second item\") {\n        Text(\"14\").registryBadge(.accent, style: .solid)\n    }\n    Button(\"A row that acts\") {}\n        .registryListGroupRowButton()\n} header: {\n    Text(\"Featured\")\n}\n\nListGroup(.horizontal) {\n    Text(\"An item\")\n    Text(\"A second item\")\n}",
+            dependencies: ["tone", "badge"],
+            tags: ["list", "group", "rows", "container", "section"]
         ),
         CatalogEntry(
             name: "macro-progress",
@@ -478,19 +487,19 @@ enum RegistryCatalogManifest {
         CatalogEntry(
             name: "preview",
             kind: "block",
-            version: "0.3.1",
+            version: "0.3.2",
             description: "Theme wall: 33 cards, registry + native; adaptive grid, compact one-column.",
             usage: "PreviewWall()",
-            dependencies: ["card", "item", "alert", "badge", "button", "chart", "empty", "avatar", "combobox", "separator", "field", "input-group", "spinner", "checkbox", "textarea", "input", "table", "kbd", "progress", "select", "skeleton", "button-group"],
+            dependencies: ["card", "item", "alert", "badge", "button", "chart", "empty", "avatar", "combobox", "separator", "field", "input-group", "spinner", "checkbox", "textarea", "input", "table", "kbd", "progress", "select", "skeleton", "button-group", "tone"],
             tags: ["preview", "theme", "showcase", "cards", "create", "shadcn", "dashboard"]
         ),
         CatalogEntry(
             name: "preview-02",
             kind: "block",
-            version: "0.3.1",
+            version: "0.3.2",
             description: "Theme wall: 35 cards, registry + native; adaptive grid, compact one-column.",
             usage: "PreviewWall02()",
-            dependencies: ["card", "field", "input", "button", "item", "badge", "separator", "chart", "input-group", "toggle-group", "empty", "accordion", "skeleton", "checkbox", "breadcrumb", "select", "textarea", "progress", "table", "combobox", "spinner"],
+            dependencies: ["card", "field", "input", "button", "item", "badge", "separator", "chart", "input-group", "toggle-group", "empty", "accordion", "skeleton", "checkbox", "breadcrumb", "select", "textarea", "progress", "table", "combobox", "spinner", "tone"],
             tags: ["preview", "theme", "showcase", "cards", "create", "shadcn", "dashboard"]
         ),
         CatalogEntry(
@@ -550,10 +559,10 @@ enum RegistryCatalogManifest {
         CatalogEntry(
             name: "settings-section",
             kind: "block",
-            version: "0.1.2",
-            description: "Composes select, separator, button; structure, separators, messages, caller-owned toggle/picker/action rows.",
+            version: "0.2.0",
+            description: "Composes list-group, select, button; title and footer bands, row messages, caller-owned toggle/picker/action rows.",
             usage: "@State private var alertsEnabled = true\n@State private var marketingEnabled = false\n@State private var currency = \"KWD\"\nlet marketingAllowed = false\n\nSettingsSection(\n    \"Notifications\",\n    footer: Text(\"Quiet hours apply to every channel.\")\n) {\n    Toggle(\"Transaction alerts\", isOn: $alertsEnabled)\n        .settingsRowDescription(Text(\"A push notification for every card transaction.\"))\n\n    Toggle(\"Marketing messages\", isOn: $marketingEnabled)\n        .settingsRowDisabled(\n            !marketingAllowed,\n            explanation: Text(\"Managed by your organization's privacy policy.\")\n        )\n\n    LabeledContent(\"Currency\") {\n        Picker(\"Currency\", selection: $currency) {\n            Text(\"Kuwaiti dinar\").tag(\"KWD\")\n            Text(\"US dollar\").tag(\"USD\")\n        }\n        .registrySelect()\n    }\n\n    Button(\"Sign out\", role: .destructive) { }\n        .buttonStyle(.registry)\n}",
-            dependencies: ["select", "separator", "button"],
+            dependencies: ["select", "button", "list-group"],
             tags: ["settings", "preferences", "section", "toggle", "form"]
         ),
         CatalogEntry(
@@ -672,6 +681,15 @@ enum RegistryCatalogManifest {
             usage: "// Content layer only. In toolbars, tab bars, or floating chrome the system supplies Liquid Glass; use .buttonStyle(.glass) or .buttonStyle(.glassProminent) there instead of .registry styles.\n\n@State private var bold = false\n@State private var italic = false\n\nControlGroup {\n    Toggle(\"Bold\", systemImage: \"bold\", isOn: $bold)\n    Toggle(\"Italic\", systemImage: \"italic\", isOn: $italic)\n}\n.registryToggleGroup()",
             dependencies: ["toggle", "button"],
             tags: ["toggle-group", "toggle", "control-group", "multi-selection", "modifier"]
+        ),
+        CatalogEntry(
+            name: "tone",
+            kind: "component",
+            version: "0.1.0",
+            description: "Semantic tones (neutral, secondary, accent, positive, negative, warning, info): one word, one colour on badge, card, list-group; colours text and symbols.",
+            usage: "Label(\"Completed\", systemImage: \"checkmark.seal\")\n    .registryForeground(.positive)\n\nLabel(\"Check the card\", systemImage: \"exclamationmark.triangle\")\n    .registryForeground(.warning)\n    .registryTonePalette(RegistryTonePalette(warning: .orange, info: .blue))",
+            dependencies: [],
+            tags: ["tone", "semantic", "color", "status", "foreground"]
         ),
         CatalogEntry(
             name: "tooltip",

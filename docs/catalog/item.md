@@ -41,7 +41,7 @@ ItemRow(
 ) {
     Avatar(initials: "ST", accessibilityLabel: Text("Statements"))
 } accessory: {
-    Text("New").registryBadge()
+    Text("New").registryBadge(.accent)
 }
 
 // Media only: the bare trailing closure is the media; name accessory: to add a trailing accessory.
@@ -53,9 +53,9 @@ ItemRow(title: Text("Mishmash Bakery"), description: Text("Card payment")) {
 ## Details
 
 - Kind: component
-- Version: 0.2.2
+- Version: 0.2.3
 - Platforms: iOS 26.0+
-- Installs in order: [avatar](avatar.md) 0.2.1, [separator](separator.md) 0.2.1, [badge](badge.md) 0.3.2, [item](item.md) 0.2.2
+- Installs in order: [avatar](avatar.md) 0.2.1, [separator](separator.md) 0.2.1, [tone](tone.md) 0.1.0, [badge](badge.md) 0.4.0, [item](item.md) 0.2.3
 - Accessibility contract:
   - Title+description: one element; media/accessory separate, activatable.
   - Selection: Button/NavigationLink, call site, combines row, label.

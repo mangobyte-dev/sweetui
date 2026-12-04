@@ -131,10 +131,12 @@ private struct UsageSnippet_Avatar: View {
 // MARK: badge
 private struct UsageSnippet_Badge: View {
     var body: some View {
-        Text("New")
+        Text("Draft")
             .registryBadge()
-        Label("Completed", systemImage: "checkmark.circle.fill")
+        Label("Completed", systemImage: "checkmark.seal")
             .registryBadge(.positive)
+        Text("14")
+            .registryBadge(.accent, style: .solid)
     }
 }
 
@@ -205,9 +207,15 @@ private struct UsageSnippet_Card: View {
         GroupBox {
             Text("Manage billing and renewal details from your account settings.")
         } label: {
-            Label("Subscription", systemImage: "creditcard.fill")
+            Label("Subscription", systemImage: "creditcard")
         }
         .groupBoxStyle(.registryCard)
+        GroupBox {
+            Text("The payment did not go through.")
+        } label: {
+            Label("Payment failed", systemImage: "xmark.octagon")
+        }
+        .groupBoxStyle(.registryCard(.negative))
     }
 }
 
@@ -459,7 +467,7 @@ private struct UsageSnippet_Item: View {
         ) {
             Avatar(initials: "ST", accessibilityLabel: Text("Statements"))
         } accessory: {
-            Text("New").registryBadge()
+            Text("New").registryBadge(.accent)
         }
         // Media only: the bare trailing closure is the media; name accessory: to add a trailing accessory.
         ItemRow(title: Text("Mishmash Bakery"), description: Text("Card payment")) {
@@ -485,6 +493,26 @@ private struct UsageSnippet_Label: View {
             .labelStyle(.registry)
         Label("Continue", systemImage: "chevron.forward")
             .labelStyle(.registryTrailingIcon)
+    }
+}
+
+// MARK: list-group
+private struct UsageSnippet_ListGroup: View {
+    var body: some View {
+        ListGroup {
+            Text("An item")
+            LabeledContent("A second item") {
+                Text("14").registryBadge(.accent, style: .solid)
+            }
+            Button("A row that acts") {}
+                .registryListGroupRowButton()
+        } header: {
+            Text("Featured")
+        }
+        ListGroup(.horizontal) {
+            Text("An item")
+            Text("A second item")
+        }
     }
 }
 
@@ -827,6 +855,17 @@ private struct UsageSnippet_ToggleGroup: View {
             Toggle("Italic", systemImage: "italic", isOn: $italic)
         }
         .registryToggleGroup()
+    }
+}
+
+// MARK: tone
+private struct UsageSnippet_Tone: View {
+    var body: some View {
+        Label("Completed", systemImage: "checkmark.seal")
+            .registryForeground(.positive)
+        Label("Check the card", systemImage: "exclamationmark.triangle")
+            .registryForeground(.warning)
+            .registryTonePalette(RegistryTonePalette(warning: .orange, info: .blue))
     }
 }
 

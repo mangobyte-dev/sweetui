@@ -107,7 +107,7 @@ private struct ItemRowPreview: View {
                 description: Text("August 2026"),
                 accessory: {
                     Text("New")
-                        .registryBadge()
+                        .registryBadge(.accent)
                 }
             )
             .padding(.vertical, theme.metrics.standardSpacing)

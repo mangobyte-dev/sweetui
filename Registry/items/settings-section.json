@@ -1,10 +1,10 @@
 {
   "$schema": "../schema.json",
   "schemaVersion": 1,
-  "version": "0.1.2",
+  "version": "0.2.0",
   "name": "settings-section",
   "kind": "block",
-  "description": "Composes select, separator, button; structure, separators, messages, caller-owned toggle/picker/action rows.",
+  "description": "Composes list-group, select, button; title and footer bands, row messages, caller-owned toggle/picker/action rows.",
   "usage": "@State private var alertsEnabled = true\n@State private var marketingEnabled = false\n@State private var currency = \"KWD\"\nlet marketingAllowed = false\n\nSettingsSection(\n    \"Notifications\",\n    footer: Text(\"Quiet hours apply to every channel.\")\n) {\n    Toggle(\"Transaction alerts\", isOn: $alertsEnabled)\n        .settingsRowDescription(Text(\"A push notification for every card transaction.\"))\n\n    Toggle(\"Marketing messages\", isOn: $marketingEnabled)\n        .settingsRowDisabled(\n            !marketingAllowed,\n            explanation: Text(\"Managed by your organization's privacy policy.\")\n        )\n\n    LabeledContent(\"Currency\") {\n        Picker(\"Currency\", selection: $currency) {\n            Text(\"Kuwaiti dinar\").tag(\"KWD\")\n            Text(\"US dollar\").tag(\"USD\")\n        }\n        .registrySelect()\n    }\n\n    Button(\"Sign out\", role: .destructive) { }\n        .buttonStyle(.registry)\n}",
   "files": [
     {
@@ -14,8 +14,8 @@
   ],
   "registryDependencies": [
     "select",
-    "separator",
-    "button"
+    "button",
+    "list-group"
   ],
   "packageDependencies": [
     {
@@ -55,7 +55,7 @@
     "settingsRowDisabled = native .disabled; dims via style, VoiceOver: dimmed. Description/explanation: contrast, outside-subtree.",
     "Disabled explanation: under-control static-text, not a hint. Enabled+explanation: unrepresentable, cleared-when-enabled.",
     "Row order: control, description, explanation, footer; follows declaration order (VoiceOver, Full-Keyboard-Access).",
-    "System styles (.headline/.footnote), 44pt row-height, no fixed-heights: Dynamic Type/RTL reflow. No rotor-grouping (`accessibilityElement-children-contain`); controls stay own-elements."
+    "System styles (.subheadline/.footnote), 44pt row-height, no fixed-heights: Dynamic Type/RTL reflow. No rotor-grouping (`accessibilityElement-children-contain`); controls stay own-elements."
   ],
   "preview": {
     "source": "sources/blocks/SettingsSection.swift",

@@ -34,7 +34,7 @@ struct StageOneShowcase: View {
                         Text("Ready")
                             .registryBadge(.positive)
                         Text("Needs attention")
-                            .registryBadge(.destructive)
+                            .registryBadge(.negative)
                     }
                 }
                 .groupBoxStyle(.registryCard)

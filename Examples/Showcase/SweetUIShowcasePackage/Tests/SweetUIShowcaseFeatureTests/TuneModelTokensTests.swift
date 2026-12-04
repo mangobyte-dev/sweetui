@@ -50,7 +50,7 @@ extension TuneModelTests {
             #expect(item.frame == CGRect(x: 16, y: 120, width: 180, height: 120))
             let keys = model.scopedTokens.map(\.key)
             #expect(keys == TokenCatalog.reaching("card").map(\.key))
-            #expect(!keys.contains("compactSpacing"), "A token the card does not read stays out.")
+            #expect(!keys.contains("sectionSpacing"), "A token the card does not read stays out.")
 
             model.selectButtonTapped()
             model.selectingTapped(["button"])

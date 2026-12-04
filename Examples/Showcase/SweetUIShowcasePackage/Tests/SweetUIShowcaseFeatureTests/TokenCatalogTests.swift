@@ -69,10 +69,11 @@ struct TokenCatalogTests {
     /// through a field it reads.
     @Test func `A card is reached by its surface, radius, and spacing, and the root tokens`() {
         #expect(TokenCatalog.reaching("card").map(\.key) == [
-            "accent", "background", "foreground", "secondaryForeground", "fontDesign",
-            "standardSpacing", "cardRadius", "surfaceOpacity", "borderOpacity", "borderWidth",
+            "accent", "darkLabelOnAccent", "background", "foreground", "secondaryForeground", "fontDesign",
+            "compactSpacing", "standardSpacing", "cardRadius", "surfaceOpacity", "surfaceStep", "borderOpacity",
+            "borderWidth",
         ])
-        #expect(TokenCatalog.fixedFields(of: "card") == [])
+        #expect(TokenCatalog.fixedFields(of: "card") == ["negative", "positive"])
     }
 
     @Test func `A button is reached by its label, radius, and disabled opacity, and reads negative fixed`() {

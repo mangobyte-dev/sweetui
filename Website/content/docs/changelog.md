@@ -152,6 +152,38 @@
   between each two, in place of a separator character between them ("3 · 12"). Each view of the
   content is one segment, `controlSize` sets the size from mini to large, and the group is one
   accessibility element that reads its facts in order. iOS has no native badge group.
+- `tone` 0.1.0: `RegistryTone` names the meaning that a colour carries: neutral, secondary, accent,
+  positive, negative, warning, info. One word gives one colour on a badge, a card, and a list
+  group, and `registryForeground(_:)` gives it to text and symbols. `RegistryTonePalette` holds the
+  warning and info colours; set it once at the root with `registryTonePalette(_:)`. A tone needs a
+  word or a symbol beside it: colour is never the only sign.
+- `list-group` 0.1.0: `ListGroup { } header: { } footer: { }` puts rows in one outline with a drawn
+  rule between each two, a header band above them and a footer band below them. `ListGroup(.horizontal)`
+  lays the rows side by side at one height, and `registryTone(_:)` tints the header band and the
+  outline. `registryListGroupRowButton()` makes a `Button` or a `NavigationLink` fill its row, at
+  least 44 pt high. iOS draws this grouping only inside a `List` or a `Form`.
+
+### Changed
+
+- `badge` 0.4.0 breaks its API. `registryBadge(_ tone: RegistryTone = .neutral, style:
+  RegistryBadgeStyle = .soft)` draws a capsule pill, and `RegistryBadgeVariant` is gone. Move a call
+  with this mapping: `.registryBadge()` becomes `.registryBadge(.accent)`, `.secondary` and
+  `.positive` keep their names, `.outline` becomes `.registryBadge(.neutral, style: .outline)`, and
+  `.destructive` becomes `.negative`. The default is now the neutral tone, and `.secondary` now draws
+  secondary text. `.solid` fills the pill with the tone, for a count.
+- `card` 0.3.0: the label is a header band with a rule below it, the content is the body, and one
+  outline holds both. The body has the lowest surface fill (`surface(at: .lowest)`).
+  `RegistryCardStyle(_ tone: RegistryTone? = nil)` and `.registryCard(_ tone:)` tint the header band
+  and the outline. A `GroupBox` with no label has no band. `.registryCard` keeps its name, so a call
+  does not change, but every card looks different.
+- `settings-section` 0.2.0 draws its rows in a `ListGroup`: the title is the header band, the footer
+  is the footer band, and the list group draws the rule between each two rows. It depends on
+  `list-group` and no longer on `separator`. The public API and the accessibility behaviour do not
+  change. A row takes the list group's insets, so in the default theme it has 12 pt above and below
+  in place of 16 pt.
+- `item` 0.2.3, `preview` 0.3.2, and `preview-02` 0.3.2 move their badge calls to the new API with
+  the mapping above, and each lists `tone`. The "Warning" badge of the observability card in
+  `preview` is a warning badge with a triangle symbol.
 
 ### Deprecated
 
@@ -240,6 +272,17 @@
   is not on this machine. The Showcase UI suite did not run for it. The Showcase feature tests pass
   on the iPhone Duo simulator (the selection sweep counts the item), and one consuming app uses the
   item.
+- `tone`, `list-group`, and the items whose look follows `badge`, `card`, or `settings-section`: their
+  captures come from the iPhone Duo simulator, because the pinned iPhone 17 is not on this machine.
+  The iPad captures of the changed items are stale, and the two new items have none: no iPad
+  simulator is on this machine. The theme captures show the preview wall of cards and badges, so
+  they are stale too.
+- The Showcase UI suite did not run for this change. Its pixel references `auth-light` (a card) and
+  `settings-light` (the settings section) will differ. The owner replaces them from a run on the
+  pinned simulator, with a GOLDEN-CHANGE note.
+- The warning and info colours live in `RegistryTonePalette`, not in `RegistryTheme`, until two theme
+  consumers justify tokens. Tune does not show them, a preset code does not carry them, and the item
+  token map does not list them.
 
 ## 0.6.1 (2026-12-04)
 

@@ -1,0 +1,65 @@
+{
+  "$schema": "../schema.json",
+  "schemaVersion": 1,
+  "version": "0.1.0",
+  "name": "list-group",
+  "kind": "component",
+  "description": "Rows in one outline, a rule between each two; header and footer bands; stacked or side by side; takes a tone. iOS: no list group outside List.",
+  "usage": "ListGroup {\n    Text(\"An item\")\n    LabeledContent(\"A second item\") {\n        Text(\"14\").registryBadge(.accent, style: .solid)\n    }\n    Button(\"A row that acts\") {}\n        .registryListGroupRowButton()\n} header: {\n    Text(\"Featured\")\n}\n\nListGroup(.horizontal) {\n    Text(\"An item\")\n    Text(\"A second item\")\n}",
+  "files": [
+    {
+      "source": "sources/components/ListGroup.swift",
+      "target": "ListGroup.swift"
+    }
+  ],
+  "registryDependencies": [
+    "tone",
+    "badge"
+  ],
+  "packageDependencies": [
+    {
+      "package": "SweetUI",
+      "product": "SweetUIFoundations",
+      "requirement": "0.x",
+      "sourceURL": "https://github.com/mangobyte-dev/sweetui.git",
+      "swiftPM": {
+        "kind": "upToNextMinor",
+        "minimumVersion": "0.5.0"
+      }
+    }
+  ],
+  "platforms": [
+    {
+      "name": "iOS",
+      "minimumVersion": "26.0"
+    }
+  ],
+  "tags": [
+    "list",
+    "group",
+    "rows",
+    "container",
+    "section"
+  ],
+  "aliases": [
+    "list-group",
+    "grouped-list",
+    "rows",
+    "section",
+    "settings-group"
+  ],
+  "accessibility": [
+    "Rows stay separate elements in their order; the header reads as a heading.",
+    "A row button fills its row: target at least 44 points high.",
+    "System text styles; grows with Dynamic Type; controlSize sets the row insets.",
+    "Inherits layout direction; rules are drawn, not spoken."
+  ],
+  "preview": {
+    "source": "sources/components/ListGroup.swift",
+    "name": "List Group",
+    "screenshots": [
+      "docs/images/items/list-group-light.png",
+      "docs/images/items/list-group-dark.png"
+    ]
+  }
+}

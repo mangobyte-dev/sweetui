@@ -19,7 +19,7 @@ public struct ClaimableBalance: View {
                     .monospacedDigit()
 
                 Label("Pending setup", systemImage: "clock")
-                    .registryBadge(.outline)
+                    .registryBadge(.neutral, style: .outline)
 
                 summary
 

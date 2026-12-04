@@ -101,9 +101,9 @@ public struct UIElements: View {
 
     private var badges: some View {
         HStack(spacing: theme.metrics.compactSpacing) {
-            Text("Badge").registryBadge()
+            Text("Badge").registryBadge(.accent)
             Text("Secondary").registryBadge(.secondary)
-            Text("Outline").registryBadge(.outline)
+            Text("Outline").registryBadge(.neutral, style: .outline)
         }
     }
 

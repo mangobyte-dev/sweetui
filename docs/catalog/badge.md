@@ -2,7 +2,7 @@
 
 # badge
 
-Primary, secondary, outline, positive, destructive: Text/Label treatments.
+Pill badge in a tone: soft, solid, outline; controlSize sets the size.
 
 ![badge preview](../images/items/badge-light.png)
 
@@ -35,23 +35,25 @@ Verify the install by building the consuming target for an iOS Simulator destina
 ## Usage
 
 ```swift
-Text("New")
+Text("Draft")
     .registryBadge()
 
-Label("Completed", systemImage: "checkmark.circle.fill")
+Label("Completed", systemImage: "checkmark.seal")
     .registryBadge(.positive)
+
+Text("14")
+    .registryBadge(.accent, style: .solid)
 ```
 
 ## Details
 
 - Kind: component
-- Version: 0.3.2
+- Version: 0.4.0
 - Platforms: iOS 26.0+
-- Registry dependencies: none
+- Installs in order: [tone](tone.md) 0.1.0, [badge](badge.md) 0.4.0
 - Accessibility contract:
-  - One line, intrinsic width.
-  - Preserves semantics, reading order.
-  - System style; grows Dynamic Type.
-  - Inherits layout direction; locale-aware.
-  - Positive/destructive: same fill, differ hue; pair symbol, MUST NOT rely on color alone.
+  - Receiver keeps its native semantics.
+  - A tone needs a word or a symbol: colour is never the only sign.
+  - System text styles; grows with Dynamic Type; controlSize sets the size.
+  - One line at its own width; never wraps.
 - Source: [sources/components/RegistryBadge.swift](../../Registry/sources/components/RegistryBadge.swift), with the `Badge Variants` Xcode preview

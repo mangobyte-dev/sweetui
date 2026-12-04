@@ -45,14 +45,25 @@ struct BadgeDemo: View {
     var body: some View {
         DemoSurface {
             DemoRow {
-                Text("New").registryBadge()
+                Text("Draft").registryBadge()
                 Text("Secondary").registryBadge(.secondary)
-                Text("Outline").registryBadge(.outline)
+                Text("Accent").registryBadge(.accent)
             }
             DemoRow {
-                Label("Completed", systemImage: "checkmark.circle.fill")
+                Label("Completed", systemImage: "checkmark.seal")
                     .registryBadge(.positive)
-                Text("Needs attention").registryBadge(.destructive)
+                Label("Failed", systemImage: "xmark.octagon")
+                    .registryBadge(.negative)
+            }
+            DemoRow {
+                Label("Check", systemImage: "exclamationmark.triangle")
+                    .registryBadge(.warning)
+                Label("Note", systemImage: "info.circle")
+                    .registryBadge(.info)
+            }
+            DemoRow {
+                Text("14").registryBadge(.accent, style: .solid)
+                Text("Outline").registryBadge(.neutral, style: .outline)
             }
         }
     }
@@ -86,6 +97,66 @@ struct BadgeGroupDemo: View {
                 }
                 .controlSize(.mini)
             }
+        }
+    }
+}
+
+struct ToneDemo: View {
+    var body: some View {
+        DemoSurface {
+            DemoRow {
+                Label("Neutral", systemImage: "circle")
+                    .registryForeground(.neutral)
+                Label("Secondary", systemImage: "circle.dotted")
+                    .registryForeground(.secondary)
+                Label("Accent", systemImage: "star")
+                    .registryForeground(.accent)
+            }
+            DemoRow {
+                Label("Completed", systemImage: "checkmark.seal")
+                    .registryForeground(.positive)
+                Label("Failed", systemImage: "xmark.octagon")
+                    .registryForeground(.negative)
+            }
+            DemoRow {
+                Label("Check the card", systemImage: "exclamationmark.triangle")
+                    .registryForeground(.warning)
+                Label("Note", systemImage: "info.circle")
+                    .registryForeground(.info)
+            }
+            .registryTonePalette(RegistryTonePalette(warning: .orange, info: .blue))
+        }
+    }
+}
+
+struct ListGroupDemo: View {
+    var body: some View {
+        VStack(spacing: 16) {
+            ListGroup {
+                Text("An item")
+                LabeledContent("A second item") {
+                    Text("14").registryBadge(.accent, style: .solid)
+                }
+                Button("A row that acts") {}
+                    .registryListGroupRowButton()
+            } header: {
+                Text("Featured")
+            } footer: {
+                Text("Updated 2 days ago")
+            }
+
+            ListGroup(.horizontal) {
+                Text("An item")
+                Text("A second item")
+                Text("A third item")
+            }
+
+            ListGroup {
+                Text("The import ended with no error.")
+            } header: {
+                Label("Done", systemImage: "checkmark.seal")
+            }
+            .registryTone(.positive)
         }
     }
 }
@@ -145,18 +216,32 @@ struct ButtonGroupDemo: View {
 
 struct CardDemo: View {
     var body: some View {
-        GroupBox {
-            VStack(alignment: .leading, spacing: 8) {
-                LabeledContent("Plan", value: "Premium")
-                LabeledContent("Renews", value: "12 September")
-                Text("Manage billing and renewal details from your account settings.")
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
+        VStack(spacing: 16) {
+            GroupBox {
+                VStack(alignment: .leading, spacing: 8) {
+                    LabeledContent("Plan", value: "Premium")
+                    LabeledContent("Renews", value: "12 September")
+                    Text("Manage billing and renewal details from your account settings.")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                }
+            } label: {
+                Label("Subscription", systemImage: "creditcard.fill")
             }
-        } label: {
-            Label("Subscription", systemImage: "creditcard.fill")
+            .groupBoxStyle(.registryCard)
+
+            GroupBox {
+                Text("The payment did not go through.")
+            } label: {
+                Label("Payment failed", systemImage: "xmark.octagon")
+            }
+            .groupBoxStyle(.registryCard(.negative))
+
+            GroupBox {
+                Text("A card with no label has no header band.")
+            }
+            .groupBoxStyle(.registryCard)
         }
-        .groupBoxStyle(.registryCard)
     }
 }
 
@@ -602,7 +687,7 @@ struct ItemDemo: View {
                 title: Text("Statement ready"),
                 description: Text("August 2026"),
                 accessory: {
-                    Text("New").registryBadge()
+                    Text("New").registryBadge(.accent)
                 }
             )
             .padding(.vertical, theme.metrics.standardSpacing)

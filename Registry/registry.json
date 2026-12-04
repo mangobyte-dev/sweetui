@@ -8,6 +8,8 @@
     "items/button-group.json",
     "items/badge.json",
     "items/badge-group.json",
+    "items/list-group.json",
+    "items/tone.json",
     "items/card.json",
     "items/checkbox.json",
     "items/input.json",

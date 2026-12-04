@@ -76,7 +76,7 @@ public struct ReleaseCatalog: View {
             } accessory: {
                 VStack(alignment: .trailing, spacing: 2) {
                     Text(holding.type)
-                        .registryBadge(.outline)
+                        .registryBadge(.neutral, style: .outline)
                     Text(holding.value, format: .currency(code: "USD"))
                         .font(.subheadline.weight(.medium))
                         .monospacedDigit()

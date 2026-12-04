@@ -26,7 +26,7 @@ public struct PieChartCard: View {
             HStack {
                 Text("Browser Share")
                 Spacer()
-                Text(top.browser).registryBadge(.outline)
+                Text(top.browser).registryBadge(.neutral, style: .outline)
             }
         }
         .groupBoxStyle(.registryCard)

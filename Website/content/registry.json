@@ -2,7 +2,7 @@
   "name": "SweetUI",
   "repositoryURL": "https://github.com/mangobyte-dev/sweetui",
   "counts": {
-    "component": 40,
+    "component": 42,
     "block": 11,
     "recipe": 26
   },
@@ -127,12 +127,16 @@
           "version": "0.2.1"
         },
         {
+          "name": "tone",
+          "version": "0.1.0"
+        },
+        {
           "name": "badge",
-          "version": "0.3.2"
+          "version": "0.4.0"
         },
         {
           "name": "item",
-          "version": "0.2.2"
+          "version": "0.2.3"
         },
         {
           "name": "skeleton",
@@ -365,12 +369,16 @@
           "version": "0.2.1"
         },
         {
+          "name": "tone",
+          "version": "0.1.0"
+        },
+        {
           "name": "badge",
-          "version": "0.3.2"
+          "version": "0.4.0"
         },
         {
           "name": "item",
-          "version": "0.2.2"
+          "version": "0.2.3"
         },
         {
           "name": "progress",
@@ -450,8 +458,12 @@
           "version": "0.5.2"
         },
         {
+          "name": "tone",
+          "version": "0.1.0"
+        },
+        {
           "name": "card",
-          "version": "0.2.1"
+          "version": "0.3.0"
         },
         {
           "name": "auth-form",
@@ -547,9 +559,9 @@
     {
       "name": "badge",
       "kind": "component",
-      "version": "0.3.2",
-      "description": "Primary, secondary, outline, positive, destructive: Text/Label treatments.",
-      "usage": "Text(\"New\")\n    .registryBadge()\n\nLabel(\"Completed\", systemImage: \"checkmark.circle.fill\")\n    .registryBadge(.positive)",
+      "version": "0.4.0",
+      "description": "Pill badge in a tone: soft, solid, outline; controlSize sets the size.",
+      "usage": "Text(\"Draft\")\n    .registryBadge()\n\nLabel(\"Completed\", systemImage: \"checkmark.seal\")\n    .registryBadge(.positive)\n\nText(\"14\")\n    .registryBadge(.accent, style: .solid)",
       "docs": null,
       "tags": [
         "badge",
@@ -573,23 +585,28 @@
       "platforms": [
         "iOS 26.0+"
       ],
-      "dependencies": [],
+      "dependencies": [
+        "tone"
+      ],
       "installOrder": [
         {
+          "name": "tone",
+          "version": "0.1.0"
+        },
+        {
           "name": "badge",
-          "version": "0.3.2"
+          "version": "0.4.0"
         }
       ],
       "accessibility": [
-        "One line, intrinsic width.",
-        "Preserves semantics, reading order.",
-        "System style; grows Dynamic Type.",
-        "Inherits layout direction; locale-aware.",
-        "Positive/destructive: same fill, differ hue; pair symbol, MUST NOT rely on color alone."
+        "Receiver keeps its native semantics.",
+        "A tone needs a word or a symbol: colour is never the only sign.",
+        "System text styles; grows with Dynamic Type; controlSize sets the size.",
+        "One line at its own width; never wraps."
       ],
       "sourcePath": "Registry/sources/components/RegistryBadge.swift",
       "sourceURL": "https://github.com/mangobyte-dev/sweetui/blob/main/Registry/sources/components/RegistryBadge.swift",
-      "source": "import SwiftUI\nimport SweetUIFoundations\n\n/// Semantic visual treatments for compact status and category labels.\npublic enum RegistryBadgeVariant: Sendable {\n    case primary\n    case secondary\n    case outline\n    case positive\n    case destructive\n}\n\npublic extension View {\n    /// Applies compact badge chrome while preserving the receiver's native semantics.\n    func registryBadge(_ variant: RegistryBadgeVariant = .primary) -> some View {\n        modifier(RegistryBadgeModifier(variant: variant))\n    }\n}\n\nprivate struct RegistryBadgeModifier: ViewModifier {\n    @Environment(\\.registryTheme) private var theme\n\n    let variant: RegistryBadgeVariant\n\n    func body(content: Content) -> some View {\n        let shape = RoundedRectangle(cornerRadius: theme.metrics.compactRadius, style: .continuous)\n\n        content\n            .font(.caption.weight(.medium))\n            // A badge is one line at its own width; it never wraps or breaks.\n            .lineLimit(1)\n            .fixedSize()\n            .foregroundStyle(foregroundStyle)\n            .padding(.horizontal, theme.metrics.compactSpacing)\n            .padding(.vertical, theme.metrics.compactSpacing / 2)\n            .background(backgroundStyle, in: shape)\n            .overlay {\n                shape.stroke(\n                    borderStyle,\n                    lineWidth: variant == .outline ? theme.metrics.borderWidth : 0\n                )\n            }\n            .registryItem(\"badge\")\n    }\n\n    private var foregroundStyle: AnyShapeStyle {\n        switch variant {\n        case .primary:\n            AnyShapeStyle(TintShapeStyle())\n        case .secondary, .outline:\n            AnyShapeStyle(Color.primary)\n        case .positive:\n            AnyShapeStyle(theme.positive)\n        case .destructive:\n            AnyShapeStyle(theme.negative)\n        }\n    }\n\n    private var backgroundStyle: AnyShapeStyle {\n        switch variant {\n        case .primary:\n            AnyShapeStyle(TintShapeStyle().opacity(0.14))\n        case .secondary:\n            AnyShapeStyle(theme.surface)\n        case .outline:\n            AnyShapeStyle(Color.clear)\n        case .positive:\n            AnyShapeStyle(theme.positive.opacity(0.14))\n        case .destructive:\n            AnyShapeStyle(theme.negative.opacity(0.14))\n        }\n    }\n\n    private var borderStyle: Color {\n        variant == .outline ? theme.border : .clear\n    }\n}\n\nprivate struct RegistryBadgePreview: View {\n    var body: some View {\n        VStack(alignment: .leading, spacing: 12) {\n            Text(\"Primary\")\n                .registryBadge()\n\n            Text(\"Secondary\")\n                .registryBadge(.secondary)\n\n            Label(\"Outline\", systemImage: \"checkmark\")\n                .registryBadge(.outline)\n\n            Label(\"Completed\", systemImage: \"checkmark.circle.fill\")\n                .registryBadge(.positive)\n\n            Label(\"Payment failed\", systemImage: \"exclamationmark.triangle.fill\")\n                .registryBadge(.destructive)\n        }\n        .padding()\n    }\n}\n\n#Preview(\"Badge Variants\") {\n    RegistryBadgePreview()\n        .tint(.indigo)\n}\n\n#Preview(\"Badge Dark\") {\n    RegistryBadgePreview()\n        .tint(.indigo)\n        .preferredColorScheme(.dark)\n}\n\n#Preview(\"Badge Right to Left\") {\n    Label(\"جديد\", systemImage: \"sparkles\")\n        .registryBadge()\n        .environment(\\.layoutDirection, .rightToLeft)\n        .padding()\n}\n\n#Preview(\"Badge Accessibility Size\") {\n    RegistryBadgePreview()\n        .tint(.indigo)\n        .dynamicTypeSize(.accessibility3)\n}\n",
+      "source": "import SwiftUI\nimport SweetUIFoundations\n\n/// How a badge shows its tone.\npublic enum RegistryBadgeStyle: Sendable {\n    /// A soft fill of the tone, with the content in a strong shade of the tone.\n    case soft\n    /// The tone as the fill, for a count or a state that must stand out.\n    case solid\n    /// An outline with no fill.\n    case outline\n}\n\npublic extension View {\n    /// Makes the receiver a pill badge in a tone. `controlSize` sets the size.\n    ///\n    /// The tone is not the only sign of the meaning: give the badge a word, and a symbol\n    /// (a `Label`) where the word alone does not carry the status.\n    func registryBadge(_ tone: RegistryTone = .neutral, style: RegistryBadgeStyle = .soft) -> some View {\n        modifier(RegistryBadgeModifier(tone: tone, style: style))\n    }\n}\n\nprivate struct RegistryBadgeModifier: ViewModifier {\n    @Environment(\\.registryTheme) private var theme\n    @Environment(\\.registryTonePalette) private var palette\n    @Environment(\\.controlSize) private var controlSize\n\n    let tone: RegistryTone\n    let style: RegistryBadgeStyle\n\n    func body(content: Content) -> some View {\n        let resolved = tone.style(theme: theme, palette: palette)\n\n        content\n            .font(font.weight(.medium))\n            // A badge is one line at its own width; it never wraps or breaks.\n            .lineLimit(1)\n            .fixedSize()\n            .foregroundStyle(style == .solid ? resolved.onSolid : resolved.content)\n            .padding(.horizontal, horizontalInset)\n            .padding(.vertical, verticalInset)\n            .background(fill(resolved), in: Capsule())\n            .overlay {\n                if style == .outline {\n                    Capsule().strokeBorder(resolved.stroke, lineWidth: theme.metrics.borderWidth)\n                }\n            }\n            .registryItem(\"badge\")\n    }\n\n    private func fill(_ resolved: RegistryToneStyle) -> AnyShapeStyle {\n        switch style {\n        case .soft: resolved.softFill\n        case .solid: resolved.solidFill\n        case .outline: AnyShapeStyle(.clear)\n        }\n    }\n\n    private var font: Font {\n        switch controlSize {\n        case .mini: .caption2\n        case .small: .caption\n        case .large, .extraLarge: .subheadline\n        default: .footnote\n        }\n    }\n\n    private var horizontalInset: CGFloat {\n        switch controlSize {\n        case .mini: theme.metrics.compactSpacing\n        case .large, .extraLarge: theme.metrics.standardSpacing\n        default: theme.metrics.compactSpacing * 1.5\n        }\n    }\n\n    private var verticalInset: CGFloat {\n        controlSize == .mini ? theme.metrics.compactSpacing / 2 : theme.metrics.compactSpacing\n    }\n}\n\nprivate struct RegistryBadgePreview: View {\n    var body: some View {\n        VStack(alignment: .leading, spacing: 12) {\n            HStack(spacing: 8) {\n                Text(\"Default\").registryBadge()\n                Text(\"Secondary\").registryBadge(.secondary)\n                Text(\"Accent\").registryBadge(.accent)\n            }\n            HStack(spacing: 8) {\n                Label(\"Completed\", systemImage: \"checkmark.seal\").registryBadge(.positive)\n                Label(\"Failed\", systemImage: \"xmark.octagon\").registryBadge(.negative)\n            }\n            HStack(spacing: 8) {\n                Label(\"Check\", systemImage: \"exclamationmark.triangle\").registryBadge(.warning)\n                Label(\"Note\", systemImage: \"info.circle\").registryBadge(.info)\n            }\n            HStack(spacing: 8) {\n                Text(\"14\").registryBadge(.accent, style: .solid)\n                Text(\"Draft\").registryBadge(.neutral, style: .solid)\n                Text(\"Outline\").registryBadge(.neutral, style: .outline)\n            }\n            .controlSize(.small)\n        }\n        .padding()\n    }\n}\n\n#Preview(\"Badge Variants\") {\n    RegistryBadgePreview()\n        .tint(.indigo)\n}\n\n#Preview(\"Badge Dark\") {\n    RegistryBadgePreview()\n        .tint(.indigo)\n        .preferredColorScheme(.dark)\n}\n\n#Preview(\"Badge Right to Left\") {\n    Label(\"جديد\", systemImage: \"sparkles\")\n        .registryBadge(.accent)\n        .environment(\\.layoutDirection, .rightToLeft)\n        .padding()\n}\n\n#Preview(\"Badge Accessibility Size\") {\n    RegistryBadgePreview()\n        .tint(.indigo)\n        .dynamicTypeSize(.accessibility3)\n}\n",
       "previewName": "Badge Variants",
       "screenshots": {
         "light": "/images/items/badge-light.png",
@@ -940,9 +957,9 @@
     {
       "name": "card",
       "kind": "component",
-      "version": "0.2.1",
-      "description": "Styles GroupBox: bordered surface, adaptive label, content spacing.",
-      "usage": "GroupBox {\n    Text(\"Manage billing and renewal details from your account settings.\")\n} label: {\n    Label(\"Subscription\", systemImage: \"creditcard.fill\")\n}\n.groupBoxStyle(.registryCard)",
+      "version": "0.3.0",
+      "description": "Styles GroupBox: label as header band, content as body, one outline; a tone tints header and outline.",
+      "usage": "GroupBox {\n    Text(\"Manage billing and renewal details from your account settings.\")\n} label: {\n    Label(\"Subscription\", systemImage: \"creditcard\")\n}\n.groupBoxStyle(.registryCard)\n\nGroupBox {\n    Text(\"The payment did not go through.\")\n} label: {\n    Label(\"Payment failed\", systemImage: \"xmark.octagon\")\n}\n.groupBoxStyle(.registryCard(.negative))",
       "docs": null,
       "tags": [
         "card",
@@ -960,22 +977,28 @@
       "platforms": [
         "iOS 26.0+"
       ],
-      "dependencies": [],
+      "dependencies": [
+        "tone"
+      ],
       "installOrder": [
         {
+          "name": "tone",
+          "version": "0.1.0"
+        },
+        {
           "name": "card",
-          "version": "0.2.1"
+          "version": "0.3.0"
         }
       ],
       "accessibility": [
-        "Preserves reading order (label, content).",
-        "System styles; grows Dynamic Type.",
-        "Leading alignment follows layout direction.",
-        "No interaction/selection added."
+        "Reading order: header, then body; the header reads as a heading.",
+        "A tone needs a symbol or a word in the label: colour is never the only sign.",
+        "System text styles; grows with Dynamic Type.",
+        "Leading alignment follows layout direction; no interaction added."
       ],
       "sourcePath": "Registry/sources/components/RegistryCardStyle.swift",
       "sourceURL": "https://github.com/mangobyte-dev/sweetui/blob/main/Registry/sources/components/RegistryCardStyle.swift",
-      "source": "import SwiftUI\nimport SweetUIFoundations\n\n/// A bordered surface treatment for native SwiftUI `GroupBox` content.\npublic struct RegistryCardStyle: GroupBoxStyle {\n    @Environment(\\.registryTheme) private var theme\n\n    public init() {}\n\n    public func makeBody(configuration: Configuration) -> some View {\n        VStack(alignment: .leading, spacing: theme.metrics.standardSpacing) {\n            configuration.label\n                .font(.headline)\n\n            configuration.content\n        }\n        .frame(maxWidth: .infinity, alignment: .leading)\n        .padding(theme.metrics.standardSpacing)\n        .registrySurface()\n        .registryItem(\"card\")\n    }\n}\n\npublic extension GroupBoxStyle where Self == RegistryCardStyle {\n    static var registryCard: RegistryCardStyle { RegistryCardStyle() }\n}\n\nprivate struct RegistryCardStylePreview: View {\n    var body: some View {\n        GroupBox {\n            VStack(alignment: .leading, spacing: 8) {\n                LabeledContent(\"Plan\", value: \"Premium\")\n                LabeledContent(\"Renews\", value: \"12 September\")\n                Text(\"Manage billing and renewal details from your account settings.\")\n                    .font(.footnote)\n                    .foregroundStyle(.secondary)\n            }\n        } label: {\n            Label(\"Subscription\", systemImage: \"creditcard.fill\")\n        }\n        .groupBoxStyle(.registryCard)\n        .padding()\n    }\n}\n\n#Preview(\"Card\") {\n    RegistryCardStylePreview()\n        .tint(.indigo)\n}\n\n#Preview(\"Card Dark\") {\n    RegistryCardStylePreview()\n        .tint(.indigo)\n        .preferredColorScheme(.dark)\n}\n\n#Preview(\"Card Right to Left\") {\n    RegistryCardStylePreview()\n        .tint(.indigo)\n        .environment(\\.layoutDirection, .rightToLeft)\n}\n\n#Preview(\"Card Accessibility Size\") {\n    RegistryCardStylePreview()\n        .tint(.indigo)\n        .dynamicTypeSize(.accessibility3)\n}\n",
+      "source": "import SwiftUI\nimport SweetUIFoundations\n\n/// A card for a native SwiftUI `GroupBox`: the label is a header band and the content is the\n/// body, in one outline with a rule between the two. A `GroupBox` with no label is a card with\n/// no band.\n///\n/// A tone tints the header band and the outline. Give the label a symbol or a word that\n/// carries the same meaning. For rows with rules between them, or for a band below the body,\n/// use a list group.\npublic struct RegistryCardStyle: GroupBoxStyle {\n    @Environment(\\.registryTheme) private var theme\n    @Environment(\\.registryTonePalette) private var palette\n\n    private let tone: RegistryTone?\n\n    /// - Parameter tone: The tone of the header band and of the outline, or `nil` for a\n    ///   neutral card.\n    public init(_ tone: RegistryTone? = nil) {\n        self.tone = tone\n    }\n\n    public func makeBody(configuration: Configuration) -> some View {\n        let shape = RoundedRectangle(cornerRadius: theme.metrics.cardRadius, style: .continuous)\n        let toned = tone.map { $0.style(theme: theme, palette: palette) }\n\n        VStack(alignment: .leading, spacing: 0) {\n            Group(subviews: configuration.label) { parts in\n                if !parts.isEmpty {\n                    HStack(spacing: theme.metrics.compactSpacing) { parts }\n                        .font(.subheadline.weight(.medium))\n                        .foregroundStyle(toned?.content ?? AnyShapeStyle(.primary))\n                        .padding(.horizontal, theme.metrics.standardSpacing)\n                        .padding(.vertical, theme.metrics.compactSpacing * 1.5)\n                        .frame(maxWidth: .infinity, alignment: .leading)\n                        .background(toned?.softFill ?? AnyShapeStyle(theme.surface))\n                        .overlay(alignment: .bottom) {\n                            Rectangle()\n                                .fill(toned?.stroke ?? AnyShapeStyle(theme.border))\n                                .frame(height: theme.metrics.borderWidth)\n                        }\n                        .accessibilityAddTraits(.isHeader)\n                }\n            }\n\n            VStack(alignment: .leading, spacing: theme.metrics.standardSpacing) {\n                configuration.content\n            }\n            .frame(maxWidth: .infinity, alignment: .leading)\n            .padding(theme.metrics.standardSpacing)\n        }\n        .background(theme.surface(at: .lowest))\n        .clipShape(shape)\n        .overlay {\n            shape.strokeBorder(toned?.stroke ?? AnyShapeStyle(theme.border), lineWidth: theme.metrics.borderWidth)\n        }\n        .registryItem(\"card\")\n    }\n}\n\npublic extension GroupBoxStyle where Self == RegistryCardStyle {\n    /// A neutral card: the label as a header band, the content as the body.\n    static var registryCard: RegistryCardStyle { RegistryCardStyle() }\n\n    /// A card whose header band and outline take a tone.\n    static func registryCard(_ tone: RegistryTone) -> RegistryCardStyle {\n        RegistryCardStyle(tone)\n    }\n}\n\nprivate struct RegistryCardStylePreview: View {\n    var body: some View {\n        VStack(spacing: 16) {\n            GroupBox {\n                LabeledContent(\"Plan\", value: \"Premium\")\n                LabeledContent(\"Renews\", value: \"12 September\")\n            } label: {\n                Label(\"Subscription\", systemImage: \"creditcard\")\n            }\n            .groupBoxStyle(.registryCard)\n\n            GroupBox {\n                Text(\"The payment did not go through. Check the card and try again.\")\n            } label: {\n                Label(\"Payment failed\", systemImage: \"xmark.octagon\")\n            }\n            .groupBoxStyle(.registryCard(.negative))\n\n            GroupBox {\n                Text(\"A card with no label has no header band.\")\n            }\n            .groupBoxStyle(.registryCard)\n        }\n        .padding()\n    }\n}\n\n#Preview(\"Card\") {\n    RegistryCardStylePreview()\n        .tint(.indigo)\n}\n\n#Preview(\"Card Dark\") {\n    RegistryCardStylePreview()\n        .tint(.indigo)\n        .preferredColorScheme(.dark)\n}\n\n#Preview(\"Card Right to Left\") {\n    RegistryCardStylePreview()\n        .tint(.indigo)\n        .environment(\\.layoutDirection, .rightToLeft)\n}\n\n#Preview(\"Card Accessibility Size\") {\n    RegistryCardStylePreview()\n        .tint(.indigo)\n        .dynamicTypeSize(.accessibility3)\n}\n",
       "previewName": "Card",
       "screenshots": {
         "light": "/images/items/card-light.png",
@@ -1285,12 +1308,16 @@
           "version": "0.2.1"
         },
         {
+          "name": "tone",
+          "version": "0.1.0"
+        },
+        {
           "name": "badge",
-          "version": "0.3.2"
+          "version": "0.4.0"
         },
         {
           "name": "item",
-          "version": "0.2.2"
+          "version": "0.2.3"
         },
         {
           "name": "empty",
@@ -1376,12 +1403,16 @@
           "version": "0.2.1"
         },
         {
+          "name": "tone",
+          "version": "0.1.0"
+        },
+        {
           "name": "badge",
-          "version": "0.3.2"
+          "version": "0.4.0"
         },
         {
           "name": "item",
-          "version": "0.2.2"
+          "version": "0.2.3"
         },
         {
           "name": "kbd",
@@ -1466,12 +1497,16 @@
           "version": "0.2.1"
         },
         {
+          "name": "tone",
+          "version": "0.1.0"
+        },
+        {
           "name": "badge",
-          "version": "0.3.2"
+          "version": "0.4.0"
         },
         {
           "name": "item",
-          "version": "0.2.2"
+          "version": "0.2.3"
         },
         {
           "name": "kbd",
@@ -2308,9 +2343,9 @@
     {
       "name": "item",
       "kind": "component",
-      "version": "0.2.2",
+      "version": "0.2.3",
       "description": "Composes content row: media, title, description, accessory; selection at call site.",
-      "usage": "ItemRow(\n    title: Text(\"Statement ready\"),\n    description: Text(\"August 2026\")\n) {\n    Avatar(initials: \"ST\", accessibilityLabel: Text(\"Statements\"))\n} accessory: {\n    Text(\"New\").registryBadge()\n}\n\n// Media only: the bare trailing closure is the media; name accessory: to add a trailing accessory.\nItemRow(title: Text(\"Mishmash Bakery\"), description: Text(\"Card payment\")) {\n    Avatar(initials: \"MB\", accessibilityLabel: Text(\"Mishmash Bakery\"))\n}",
+      "usage": "ItemRow(\n    title: Text(\"Statement ready\"),\n    description: Text(\"August 2026\")\n) {\n    Avatar(initials: \"ST\", accessibilityLabel: Text(\"Statements\"))\n} accessory: {\n    Text(\"New\").registryBadge(.accent)\n}\n\n// Media only: the bare trailing closure is the media; name accessory: to add a trailing accessory.\nItemRow(title: Text(\"Mishmash Bakery\"), description: Text(\"Card payment\")) {\n    Avatar(initials: \"MB\", accessibilityLabel: Text(\"Mishmash Bakery\"))\n}",
       "docs": null,
       "tags": [
         "item",
@@ -2334,7 +2369,8 @@
       "dependencies": [
         "avatar",
         "separator",
-        "badge"
+        "badge",
+        "tone"
       ],
       "installOrder": [
         {
@@ -2346,12 +2382,16 @@
           "version": "0.2.1"
         },
         {
+          "name": "tone",
+          "version": "0.1.0"
+        },
+        {
           "name": "badge",
-          "version": "0.3.2"
+          "version": "0.4.0"
         },
         {
           "name": "item",
-          "version": "0.2.2"
+          "version": "0.2.3"
         }
       ],
       "accessibility": [
@@ -2363,7 +2403,7 @@
       ],
       "sourcePath": "Registry/sources/components/ItemRow.swift",
       "sourceURL": "https://github.com/mangobyte-dev/sweetui/blob/main/Registry/sources/components/ItemRow.swift",
-      "source": "import SwiftUI\nimport SweetUIFoundations\n\n/// A generic content row: leading media, a title with an optional description,\n/// and a trailing accessory. Selection stays at the call site: wrap the row in\n/// a native `Button` or `NavigationLink`, which combines its children into one\n/// accessible label. The row owns spacing, the minimum row height, and the\n/// title and description hierarchy.\npublic struct ItemRow<Media: View, Accessory: View>: View {\n    @Environment(\\.registryTheme) private var theme\n\n    private let title: Text\n    private let description: Text?\n    private let media: Media\n    private let accessory: Accessory\n\n    public init(\n        title: Text,\n        description: Text? = nil,\n        @ViewBuilder media: () -> Media,\n        @ViewBuilder accessory: () -> Accessory\n    ) {\n        self.title = title\n        self.description = description\n        self.media = media()\n        self.accessory = accessory()\n    }\n\n    public var body: some View {\n        HStack(alignment: .center, spacing: theme.metrics.standardSpacing) {\n            media\n\n            VStack(alignment: .leading, spacing: theme.metrics.compactSpacing / 2) {\n                title\n                    .font(.body.weight(.medium))\n                if let description {\n                    description\n                        .font(.footnote)\n                        .foregroundStyle(.secondary)\n                }\n            }\n            .frame(maxWidth: .infinity, alignment: .leading)\n            .accessibilityElement(children: .combine)\n\n            accessory\n        }\n        .frame(minHeight: RegistryMetrics.minimumHitSize)\n        .contentShape(Rectangle())\n        .registryItem(\"item\")\n    }\n}\n\npublic extension ItemRow where Media == EmptyView {\n    /// A bare trailing closure resolves to the media initializer; name the\n    /// `accessory:` closure to reach this one.\n    @_disfavoredOverload\n    init(\n        title: Text,\n        description: Text? = nil,\n        @ViewBuilder accessory: () -> Accessory\n    ) {\n        self.init(title: title, description: description, media: { EmptyView() }, accessory: accessory)\n    }\n}\n\npublic extension ItemRow where Accessory == EmptyView {\n    init(\n        title: Text,\n        description: Text? = nil,\n        @ViewBuilder media: () -> Media\n    ) {\n        self.init(title: title, description: description, media: media, accessory: { EmptyView() })\n    }\n}\n\npublic extension ItemRow where Media == EmptyView, Accessory == EmptyView {\n    init(title: Text, description: Text? = nil) {\n        self.init(title: title, description: description, media: { EmptyView() }, accessory: { EmptyView() })\n    }\n}\n\nprivate struct ItemRowPreview: View {\n    @Environment(\\.registryTheme) private var theme\n\n    var body: some View {\n        VStack(spacing: 0) {\n            Button {} label: {\n                ItemRow(\n                    title: Text(\"Mishmash Bakery\"),\n                    description: Text(\"Card ending 4021 · Today, 09:41\")\n                ) {\n                    Avatar(initials: \"MB\", accessibilityLabel: Text(verbatim: \"Mishmash Bakery\"))\n                } accessory: {\n                    Image(systemName: \"chevron.forward\")\n                        .font(.footnote.weight(.semibold))\n                        .foregroundStyle(.tertiary)\n                        .accessibilityHidden(true)\n                }\n                .padding(.vertical, theme.metrics.standardSpacing)\n            }\n            .buttonStyle(.plain)\n\n            Divider().registrySeparator()\n\n            ItemRow(\n                title: Text(\"Statement ready\"),\n                description: Text(\"August 2026\"),\n                accessory: {\n                    Text(\"New\")\n                        .registryBadge()\n                }\n            )\n            .padding(.vertical, theme.metrics.standardSpacing)\n\n            Divider().registrySeparator()\n\n            // A switch row: the row is the toggle's label, so its words are\n            // part of the control and are spoken once.\n            Toggle(isOn: .constant(true)) {\n                ItemRow(\n                    title: Text(\"Spending limit\"),\n                    description: Text(\"Applies to online purchases.\")\n                )\n            }\n            .toggleStyle(.switch)\n            .padding(.vertical, theme.metrics.standardSpacing)\n        }\n        .padding(.horizontal, theme.metrics.standardSpacing)\n        .registrySurface()\n        .padding()\n    }\n}\n\n#Preview(\"Item Row\") {\n    ItemRowPreview().tint(.indigo)\n}\n\n#Preview(\"Item Row Dark\") {\n    ItemRowPreview().tint(.indigo).preferredColorScheme(.dark)\n}\n\n#Preview(\"Item Row Right to Left\") {\n    ItemRowPreview().tint(.indigo).environment(\\.layoutDirection, .rightToLeft)\n}\n\n#Preview(\"Item Row Accessibility Size\") {\n    ItemRowPreview().tint(.indigo).dynamicTypeSize(.accessibility3)\n}\n",
+      "source": "import SwiftUI\nimport SweetUIFoundations\n\n/// A generic content row: leading media, a title with an optional description,\n/// and a trailing accessory. Selection stays at the call site: wrap the row in\n/// a native `Button` or `NavigationLink`, which combines its children into one\n/// accessible label. The row owns spacing, the minimum row height, and the\n/// title and description hierarchy.\npublic struct ItemRow<Media: View, Accessory: View>: View {\n    @Environment(\\.registryTheme) private var theme\n\n    private let title: Text\n    private let description: Text?\n    private let media: Media\n    private let accessory: Accessory\n\n    public init(\n        title: Text,\n        description: Text? = nil,\n        @ViewBuilder media: () -> Media,\n        @ViewBuilder accessory: () -> Accessory\n    ) {\n        self.title = title\n        self.description = description\n        self.media = media()\n        self.accessory = accessory()\n    }\n\n    public var body: some View {\n        HStack(alignment: .center, spacing: theme.metrics.standardSpacing) {\n            media\n\n            VStack(alignment: .leading, spacing: theme.metrics.compactSpacing / 2) {\n                title\n                    .font(.body.weight(.medium))\n                if let description {\n                    description\n                        .font(.footnote)\n                        .foregroundStyle(.secondary)\n                }\n            }\n            .frame(maxWidth: .infinity, alignment: .leading)\n            .accessibilityElement(children: .combine)\n\n            accessory\n        }\n        .frame(minHeight: RegistryMetrics.minimumHitSize)\n        .contentShape(Rectangle())\n        .registryItem(\"item\")\n    }\n}\n\npublic extension ItemRow where Media == EmptyView {\n    /// A bare trailing closure resolves to the media initializer; name the\n    /// `accessory:` closure to reach this one.\n    @_disfavoredOverload\n    init(\n        title: Text,\n        description: Text? = nil,\n        @ViewBuilder accessory: () -> Accessory\n    ) {\n        self.init(title: title, description: description, media: { EmptyView() }, accessory: accessory)\n    }\n}\n\npublic extension ItemRow where Accessory == EmptyView {\n    init(\n        title: Text,\n        description: Text? = nil,\n        @ViewBuilder media: () -> Media\n    ) {\n        self.init(title: title, description: description, media: media, accessory: { EmptyView() })\n    }\n}\n\npublic extension ItemRow where Media == EmptyView, Accessory == EmptyView {\n    init(title: Text, description: Text? = nil) {\n        self.init(title: title, description: description, media: { EmptyView() }, accessory: { EmptyView() })\n    }\n}\n\nprivate struct ItemRowPreview: View {\n    @Environment(\\.registryTheme) private var theme\n\n    var body: some View {\n        VStack(spacing: 0) {\n            Button {} label: {\n                ItemRow(\n                    title: Text(\"Mishmash Bakery\"),\n                    description: Text(\"Card ending 4021 · Today, 09:41\")\n                ) {\n                    Avatar(initials: \"MB\", accessibilityLabel: Text(verbatim: \"Mishmash Bakery\"))\n                } accessory: {\n                    Image(systemName: \"chevron.forward\")\n                        .font(.footnote.weight(.semibold))\n                        .foregroundStyle(.tertiary)\n                        .accessibilityHidden(true)\n                }\n                .padding(.vertical, theme.metrics.standardSpacing)\n            }\n            .buttonStyle(.plain)\n\n            Divider().registrySeparator()\n\n            ItemRow(\n                title: Text(\"Statement ready\"),\n                description: Text(\"August 2026\"),\n                accessory: {\n                    Text(\"New\")\n                        .registryBadge(.accent)\n                }\n            )\n            .padding(.vertical, theme.metrics.standardSpacing)\n\n            Divider().registrySeparator()\n\n            // A switch row: the row is the toggle's label, so its words are\n            // part of the control and are spoken once.\n            Toggle(isOn: .constant(true)) {\n                ItemRow(\n                    title: Text(\"Spending limit\"),\n                    description: Text(\"Applies to online purchases.\")\n                )\n            }\n            .toggleStyle(.switch)\n            .padding(.vertical, theme.metrics.standardSpacing)\n        }\n        .padding(.horizontal, theme.metrics.standardSpacing)\n        .registrySurface()\n        .padding()\n    }\n}\n\n#Preview(\"Item Row\") {\n    ItemRowPreview().tint(.indigo)\n}\n\n#Preview(\"Item Row Dark\") {\n    ItemRowPreview().tint(.indigo).preferredColorScheme(.dark)\n}\n\n#Preview(\"Item Row Right to Left\") {\n    ItemRowPreview().tint(.indigo).environment(\\.layoutDirection, .rightToLeft)\n}\n\n#Preview(\"Item Row Accessibility Size\") {\n    ItemRowPreview().tint(.indigo).dynamicTypeSize(.accessibility3)\n}\n",
       "previewName": "Item Row",
       "screenshots": {
         "light": "/images/items/item-light.png",
@@ -2478,6 +2518,74 @@
       "wideScreenshots": {
         "light": "/images/ipad/label-ipad-light.png",
         "dark": "/images/ipad/label-ipad-dark.png"
+      },
+      "requirements": [
+        {
+          "instruction": "add package https://github.com/mangobyte-dev/sweetui.git (from 0.5.0 up to the next minor version) and link product SweetUIFoundations",
+          "manifest": "// Package.swift\ndependencies: [\n    .package(url: \"https://github.com/mangobyte-dev/sweetui.git\", .upToNextMinor(from: \"0.5.0\"))\n]\n\n// In the consuming target's dependencies:\n.product(name: \"SweetUIFoundations\", package: \"sweetui\")",
+          "xcode": "In an Xcode app project instead, choose File > Add Package Dependency, enter https://github.com/mangobyte-dev/sweetui.git with the same version rule, and add the SweetUIFoundations product to your app target"
+        }
+      ]
+    },
+    {
+      "name": "list-group",
+      "kind": "component",
+      "version": "0.1.0",
+      "description": "Rows in one outline, a rule between each two; header and footer bands; stacked or side by side; takes a tone. iOS: no list group outside List.",
+      "usage": "ListGroup {\n    Text(\"An item\")\n    LabeledContent(\"A second item\") {\n        Text(\"14\").registryBadge(.accent, style: .solid)\n    }\n    Button(\"A row that acts\") {}\n        .registryListGroupRowButton()\n} header: {\n    Text(\"Featured\")\n}\n\nListGroup(.horizontal) {\n    Text(\"An item\")\n    Text(\"A second item\")\n}",
+      "docs": null,
+      "tags": [
+        "list",
+        "group",
+        "rows",
+        "container",
+        "section"
+      ],
+      "aliases": [
+        "list-group",
+        "grouped-list",
+        "rows",
+        "section",
+        "settings-group"
+      ],
+      "platforms": [
+        "iOS 26.0+"
+      ],
+      "dependencies": [
+        "tone",
+        "badge"
+      ],
+      "installOrder": [
+        {
+          "name": "tone",
+          "version": "0.1.0"
+        },
+        {
+          "name": "badge",
+          "version": "0.4.0"
+        },
+        {
+          "name": "list-group",
+          "version": "0.1.0"
+        }
+      ],
+      "accessibility": [
+        "Rows stay separate elements in their order; the header reads as a heading.",
+        "A row button fills its row: target at least 44 points high.",
+        "System text styles; grows with Dynamic Type; controlSize sets the row insets.",
+        "Inherits layout direction; rules are drawn, not spoken."
+      ],
+      "sourcePath": "Registry/sources/components/ListGroup.swift",
+      "sourceURL": "https://github.com/mangobyte-dev/sweetui/blob/main/Registry/sources/components/ListGroup.swift",
+      "source": "import SwiftUI\nimport SweetUIFoundations\n\n/// Rows in one outlined container with a rule between each two, and an optional band above and\n/// below the rows. iOS draws this grouping only inside a `List` or a `Form`. A list group\n/// stands in a stack or a scroll view, lays its rows side by side as well, and takes a tone.\n///\n/// Each view of the content is one row. A row that acts is a `Button` or a `NavigationLink`\n/// with ``SwiftUI/View/registryListGroupRowButton()``: the whole row is then the target.\npublic struct ListGroup<Header: View, Content: View, Footer: View>: View {\n    @Environment(\\.registryTheme) private var theme\n    @Environment(\\.registryTonePalette) private var palette\n    @Environment(\\.controlSize) private var controlSize\n\n    private let axis: Axis\n    private var tone: RegistryTone?\n    private let header: Header\n    private let content: Content\n    private let footer: Footer\n\n    /// - Parameters:\n    ///   - axis: `.vertical` stacks the rows; `.horizontal` lays them side by side with equal\n    ///     heights.\n    ///   - content: The rows, one view for each row.\n    ///   - header: The band above the rows. It names the group.\n    ///   - footer: The band below the rows, for secondary text.\n    public init(\n        _ axis: Axis = .vertical,\n        @ViewBuilder content: () -> Content,\n        @ViewBuilder header: () -> Header,\n        @ViewBuilder footer: () -> Footer\n    ) {\n        self.axis = axis\n        self.header = header()\n        self.content = content()\n        self.footer = footer()\n    }\n\n    /// Tints the header band and the outline with a tone. The rows stay neutral. Give the\n    /// header a symbol or a word that carries the same meaning.\n    public func registryTone(_ tone: RegistryTone?) -> Self {\n        var copy = self\n        copy.tone = tone\n        return copy\n    }\n\n    public var body: some View {\n        let shape = RoundedRectangle(cornerRadius: theme.metrics.cardRadius, style: .continuous)\n        let toned = tone.map { $0.style(theme: theme, palette: palette) }\n\n        VStack(spacing: 0) {\n            Group(subviews: header) { parts in\n                if !parts.isEmpty {\n                    HStack(spacing: theme.metrics.compactSpacing) { parts }\n                        .font(.subheadline.weight(.medium))\n                        .foregroundStyle(toned?.content ?? AnyShapeStyle(.primary))\n                        .padding(rowInsets)\n                        .frame(maxWidth: .infinity, alignment: .leading)\n                        .background(toned?.softFill ?? AnyShapeStyle(theme.surface))\n                        .overlay(alignment: .bottom) { rule(toned, axis: .horizontal) }\n                        .accessibilityAddTraits(.isHeader)\n                }\n            }\n\n            rows(toned)\n\n            Group(subviews: footer) { parts in\n                if !parts.isEmpty {\n                    HStack(spacing: theme.metrics.compactSpacing) { parts }\n                        .font(.footnote)\n                        .foregroundStyle(.secondary)\n                        .padding(rowInsets)\n                        .frame(maxWidth: .infinity, alignment: .leading)\n                        .background(theme.surface)\n                        .overlay(alignment: .top) { rule(toned, axis: .horizontal) }\n                }\n            }\n        }\n        .background(theme.surface(at: .lowest))\n        .clipShape(shape)\n        .overlay {\n            shape.strokeBorder(toned?.stroke ?? AnyShapeStyle(theme.border), lineWidth: theme.metrics.borderWidth)\n        }\n        .environment(\\.registryListGroupRowInsets, rowInsets)\n        .registryItem(\"list-group\")\n    }\n\n    private func rows(_ toned: RegistryToneStyle?) -> some View {\n        let layout = axis == .vertical ? AnyLayout(VStackLayout(spacing: 0)) : AnyLayout(HStackLayout(spacing: 0))\n\n        return layout {\n            Group(subviews: content) { rows in\n                ForEach(rows) { row in\n                    row\n                        .padding(row.containerValues.registryListGroupRowInsets ?? rowInsets)\n                        .frame(\n                            maxWidth: .infinity,\n                            maxHeight: axis == .horizontal ? .infinity : nil,\n                            alignment: .leading\n                        )\n                        // The rule stands at the leading edge of every row but the first.\n                        .overlay(alignment: axis == .vertical ? .top : .leading) {\n                            if row.id != rows.first?.id {\n                                rule(toned, axis: axis == .vertical ? .horizontal : .vertical)\n                            }\n                        }\n                }\n            }\n        }\n        // Rows side by side take the height of the tallest row.\n        .fixedSize(horizontal: false, vertical: axis == .horizontal)\n    }\n\n    private func rule(_ toned: RegistryToneStyle?, axis: Axis) -> some View {\n        Rectangle()\n            .fill(toned?.stroke ?? AnyShapeStyle(theme.border))\n            .frame(\n                width: axis == .vertical ? theme.metrics.borderWidth : nil,\n                height: axis == .horizontal ? theme.metrics.borderWidth : nil\n            )\n    }\n\n    private var rowInsets: EdgeInsets {\n        let horizontal: CGFloat\n        let vertical: CGFloat\n        switch controlSize {\n        case .mini, .small:\n            horizontal = theme.metrics.compactSpacing * 1.5\n            vertical = theme.metrics.compactSpacing\n        case .large, .extraLarge:\n            horizontal = theme.metrics.standardSpacing * 1.25\n            vertical = theme.metrics.standardSpacing\n        default:\n            horizontal = theme.metrics.standardSpacing\n            vertical = theme.metrics.compactSpacing * 1.5\n        }\n        return EdgeInsets(top: vertical, leading: horizontal, bottom: vertical, trailing: horizontal)\n    }\n}\n\npublic extension ListGroup where Header == EmptyView, Footer == EmptyView {\n    /// A list group with rows only.\n    init(_ axis: Axis = .vertical, @ViewBuilder content: () -> Content) {\n        self.init(axis, content: content, header: { EmptyView() }, footer: { EmptyView() })\n    }\n}\n\npublic extension ListGroup where Footer == EmptyView {\n    /// A list group with a header band.\n    init(_ axis: Axis = .vertical, @ViewBuilder content: () -> Content, @ViewBuilder header: () -> Header) {\n        self.init(axis, content: content, header: header, footer: { EmptyView() })\n    }\n}\n\npublic extension ListGroup where Header == EmptyView {\n    /// A list group with a footer band.\n    init(_ axis: Axis = .vertical, @ViewBuilder content: () -> Content, @ViewBuilder footer: () -> Footer) {\n        self.init(axis, content: content, header: { EmptyView() }, footer: footer)\n    }\n}\n\npublic extension View {\n    /// Makes a `Button` or a `NavigationLink` fill its row of a ``ListGroup``: the whole row is\n    /// the target, at least 44 points high, and the row shows the press.\n    func registryListGroupRowButton() -> some View {\n        buttonStyle(RegistryListGroupRowButtonStyle())\n            .containerValue(\\.registryListGroupRowInsets, EdgeInsets())\n    }\n\n    /// Replaces the insets of one row of a ``ListGroup``, for a row that draws to its edges.\n    func registryListGroupRowInsets(_ insets: EdgeInsets) -> some View {\n        containerValue(\\.registryListGroupRowInsets, insets)\n    }\n}\n\n/// The style of a row that acts. The row keeps the insets of its group inside the target.\npublic struct RegistryListGroupRowButtonStyle: ButtonStyle {\n    @Environment(\\.registryTheme) private var theme\n    @Environment(\\.registryListGroupRowInsets) private var insets\n    @Environment(\\.isEnabled) private var isEnabled\n\n    public init() {}\n\n    public func makeBody(configuration: Configuration) -> some View {\n        configuration.label\n            .padding(insets)\n            .frame(maxWidth: .infinity, minHeight: RegistryMetrics.minimumHitSize, alignment: .leading)\n            .background(configuration.isPressed ? theme.surface : .clear)\n            .contentShape(.rect)\n            .opacity(isEnabled ? 1 : theme.disabledOpacity)\n    }\n}\n\npublic extension EnvironmentValues {\n    /// The insets that the enclosing ``ListGroup`` gives its rows.\n    @Entry var registryListGroupRowInsets = EdgeInsets()\n}\n\npublic extension ContainerValues {\n    /// The insets of one row, when the row does not take the insets of its group.\n    @Entry var registryListGroupRowInsets: EdgeInsets?\n}\n\nprivate struct ListGroupPreview: View {\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            ListGroup {\n                Text(\"An item\")\n                LabeledContent(\"A second item\") {\n                    Text(\"14\").registryBadge(.accent, style: .solid)\n                }\n                Button {\n                } label: {\n                    Label(\"A row that acts\", systemImage: \"arrow.forward\")\n                }\n                .registryListGroupRowButton()\n            } header: {\n                Text(\"Featured\")\n            } footer: {\n                Text(\"Updated 2 days ago\")\n            }\n\n            ListGroup(.horizontal) {\n                Text(\"An item\")\n                Text(\"A second item\")\n                Text(\"A third item\")\n            }\n\n            ListGroup {\n                Text(\"The import ended with no error.\")\n            } header: {\n                Label(\"Done\", systemImage: \"checkmark.seal\")\n            }\n            .registryTone(.positive)\n        }\n        .padding()\n    }\n}\n\n#Preview(\"List Group\") {\n    ListGroupPreview()\n        .tint(.indigo)\n}\n\n#Preview(\"List Group Dark\") {\n    ListGroupPreview()\n        .tint(.indigo)\n        .preferredColorScheme(.dark)\n}\n\n#Preview(\"List Group Right to Left\") {\n    ListGroup {\n        Text(\"المصدر\")\n        Text(\"الطبعة\")\n    } header: {\n        Text(\"الكتاب\")\n    }\n    .environment(\\.layoutDirection, .rightToLeft)\n    .padding()\n}\n\n#Preview(\"List Group Accessibility Size\") {\n    ListGroupPreview()\n        .tint(.indigo)\n        .dynamicTypeSize(.accessibility3)\n}\n",
+      "previewName": "List Group",
+      "screenshots": {
+        "light": "/images/items/list-group-light.png",
+        "dark": "/images/items/list-group-dark.png"
+      },
+      "wideScreenshots": {
+        "light": null,
+        "dark": null
       },
       "requirements": [
         {
@@ -2985,7 +3093,7 @@
     {
       "name": "preview",
       "kind": "block",
-      "version": "0.3.1",
+      "version": "0.3.2",
       "description": "Theme wall: 33 cards, registry + native; adaptive grid, compact one-column.",
       "usage": "PreviewWall()",
       "docs": null,
@@ -3029,12 +3137,17 @@
         "progress",
         "select",
         "skeleton",
-        "button-group"
+        "button-group",
+        "tone"
       ],
       "installOrder": [
         {
+          "name": "tone",
+          "version": "0.1.0"
+        },
+        {
           "name": "card",
-          "version": "0.2.1"
+          "version": "0.3.0"
         },
         {
           "name": "avatar",
@@ -3046,11 +3159,11 @@
         },
         {
           "name": "badge",
-          "version": "0.3.2"
+          "version": "0.4.0"
         },
         {
           "name": "item",
-          "version": "0.2.2"
+          "version": "0.2.3"
         },
         {
           "name": "button",
@@ -3122,7 +3235,7 @@
         },
         {
           "name": "preview",
-          "version": "0.3.1"
+          "version": "0.3.2"
         }
       ],
       "accessibility": [
@@ -3155,7 +3268,7 @@
     {
       "name": "preview-02",
       "kind": "block",
-      "version": "0.3.1",
+      "version": "0.3.2",
       "description": "Theme wall: 35 cards, registry + native; adaptive grid, compact one-column.",
       "usage": "PreviewWall02()",
       "docs": null,
@@ -3198,12 +3311,17 @@
         "progress",
         "table",
         "combobox",
-        "spinner"
+        "spinner",
+        "tone"
       ],
       "installOrder": [
         {
+          "name": "tone",
+          "version": "0.1.0"
+        },
+        {
           "name": "card",
-          "version": "0.2.1"
+          "version": "0.3.0"
         },
         {
           "name": "input",
@@ -3227,11 +3345,11 @@
         },
         {
           "name": "badge",
-          "version": "0.3.2"
+          "version": "0.4.0"
         },
         {
           "name": "item",
-          "version": "0.2.2"
+          "version": "0.2.3"
         },
         {
           "name": "chart",
@@ -3295,7 +3413,7 @@
         },
         {
           "name": "preview-02",
-          "version": "0.3.1"
+          "version": "0.3.2"
         }
       ],
       "accessibility": [
@@ -3434,8 +3552,12 @@
           "version": "0.5.2"
         },
         {
+          "name": "tone",
+          "version": "0.1.0"
+        },
+        {
           "name": "card",
-          "version": "0.2.1"
+          "version": "0.3.0"
         },
         {
           "name": "questionnaire",
@@ -3660,8 +3782,8 @@
     {
       "name": "settings-section",
       "kind": "block",
-      "version": "0.1.2",
-      "description": "Composes select, separator, button; structure, separators, messages, caller-owned toggle/picker/action rows.",
+      "version": "0.2.0",
+      "description": "Composes list-group, select, button; title and footer bands, row messages, caller-owned toggle/picker/action rows.",
       "usage": "@State private var alertsEnabled = true\n@State private var marketingEnabled = false\n@State private var currency = \"KWD\"\nlet marketingAllowed = false\n\nSettingsSection(\n    \"Notifications\",\n    footer: Text(\"Quiet hours apply to every channel.\")\n) {\n    Toggle(\"Transaction alerts\", isOn: $alertsEnabled)\n        .settingsRowDescription(Text(\"A push notification for every card transaction.\"))\n\n    Toggle(\"Marketing messages\", isOn: $marketingEnabled)\n        .settingsRowDisabled(\n            !marketingAllowed,\n            explanation: Text(\"Managed by your organization's privacy policy.\")\n        )\n\n    LabeledContent(\"Currency\") {\n        Picker(\"Currency\", selection: $currency) {\n            Text(\"Kuwaiti dinar\").tag(\"KWD\")\n            Text(\"US dollar\").tag(\"USD\")\n        }\n        .registrySelect()\n    }\n\n    Button(\"Sign out\", role: .destructive) { }\n        .buttonStyle(.registry)\n}",
       "docs": null,
       "tags": [
@@ -3683,8 +3805,8 @@
       ],
       "dependencies": [
         "select",
-        "separator",
-        "button"
+        "button",
+        "list-group"
       ],
       "installOrder": [
         {
@@ -3692,16 +3814,24 @@
           "version": "0.2.1"
         },
         {
-          "name": "separator",
-          "version": "0.2.1"
-        },
-        {
           "name": "button",
           "version": "0.5.2"
         },
         {
+          "name": "tone",
+          "version": "0.1.0"
+        },
+        {
+          "name": "badge",
+          "version": "0.4.0"
+        },
+        {
+          "name": "list-group",
+          "version": "0.1.0"
+        },
+        {
           "name": "settings-section",
-          "version": "0.1.2"
+          "version": "0.2.0"
         }
       ],
       "accessibility": [
@@ -3710,11 +3840,11 @@
         "settingsRowDisabled = native .disabled; dims via style, VoiceOver: dimmed. Description/explanation: contrast, outside-subtree.",
         "Disabled explanation: under-control static-text, not a hint. Enabled+explanation: unrepresentable, cleared-when-enabled.",
         "Row order: control, description, explanation, footer; follows declaration order (VoiceOver, Full-Keyboard-Access).",
-        "System styles (.headline/.footnote), 44pt row-height, no fixed-heights: Dynamic Type/RTL reflow. No rotor-grouping (`accessibilityElement-children-contain`); controls stay own-elements."
+        "System styles (.subheadline/.footnote), 44pt row-height, no fixed-heights: Dynamic Type/RTL reflow. No rotor-grouping (`accessibilityElement-children-contain`); controls stay own-elements."
       ],
       "sourcePath": "Registry/sources/blocks/SettingsSection.swift",
       "sourceURL": "https://github.com/mangobyte-dev/sweetui/blob/main/Registry/sources/blocks/SettingsSection.swift",
-      "source": "import Foundation\nimport SwiftUI\nimport SweetUIFoundations\n\n// MARK: - Per-row values rows communicate to their SettingsSection container\n\npublic extension ContainerValues {\n    /// A caller-prepared secondary line ``SettingsSection`` renders under the row's control.\n    @Entry var settingsRowDescription: Text? = nil\n\n    /// A caller-prepared explanation ``SettingsSection`` renders under a disabled row's control.\n    @Entry var settingsRowDisabledExplanation: Text? = nil\n}\n\npublic extension View {\n    /// Adds a secondary description line under this row inside ``SettingsSection``.\n    ///\n    /// Apply to a row's top-level view. A view that emits multiple subviews\n    /// (`Group`, `ForEach`) attaches the value to each emitted subview.\n    func settingsRowDescription(_ description: Text) -> some View {\n        containerValue(\\.settingsRowDescription, description)\n    }\n\n    /// Disables this row while keeping its chrome legible and the control announced\n    /// as disabled, optionally rendering a visible explanation under the control.\n    /// When `isDisabled` is false the explanation is cleared, so an enabled row with\n    /// an explanation is unrepresentable.\n    func settingsRowDisabled(\n        _ isDisabled: Bool = true,\n        explanation: Text? = nil\n    ) -> some View {\n        disabled(isDisabled)\n            .containerValue(\\.settingsRowDisabledExplanation, isDisabled ? explanation : nil)\n    }\n}\n\n// MARK: - Section\n\n/// A source-owned settings block that renders titled section structure, spacing,\n/// separators, and accessibility around caller-provided native setting rows.\n///\n/// The caller keeps every native control visible in `content` and owns every value\n/// through bindings. The block does not own a `ScrollView`, navigation container,\n/// or maximum width. Toggles default to `.toggleStyle(.switch)` container-wide;\n/// a row can restyle locally because the closer style wins.\npublic struct SettingsSection<Content: View>: View {\n    @Environment(\\.registryTheme) private var theme\n\n    private let title: LocalizedStringResource\n    private let footer: Text?\n    private let content: Content\n\n    public init(\n        _ title: LocalizedStringResource,\n        footer: Text? = nil,\n        @ViewBuilder content: () -> Content\n    ) {\n        self.title = title\n        self.footer = footer\n        self.content = content()\n    }\n\n    public var body: some View {\n        VStack(alignment: .leading, spacing: theme.metrics.standardSpacing) {\n            Text(title)\n                .font(.headline)\n                .accessibilityAddTraits(.isHeader)\n\n            VStack(spacing: 0) {\n                Group(subviews: content) { subviews in\n                    ForEach(subviews) { subview in\n                        SettingsSectionRow(subview: subview)\n\n                        if subview.id != subviews.last?.id {\n                            Divider().registrySeparator()\n                        }\n                    }\n                }\n            }\n            .toggleStyle(.switch)\n            .padding(.horizontal, theme.metrics.standardSpacing)\n            .registrySurface()\n\n            if let footer {\n                footer\n                    .font(.footnote)\n                    .foregroundStyle(.secondary)\n            }\n        }\n        .registryItem(\"settings-section\")\n    }\n}\n\n/// Private row chrome: renders one caller subview with its description and disabled\n/// explanation kept outside the disabled subtree so they stay fully legible.\nprivate struct SettingsSectionRow: View {\n    @Environment(\\.registryTheme) private var theme\n\n    let subview: Subview\n\n    var body: some View {\n        VStack(alignment: .leading, spacing: theme.metrics.compactSpacing / 2) {\n            subview\n                .frame(maxWidth: .infinity, alignment: .leading)\n                .frame(minHeight: RegistryMetrics.minimumHitSize)\n\n            if let description = subview.containerValues.settingsRowDescription {\n                description\n                    .font(.footnote)\n                    .foregroundStyle(.secondary)\n            }\n\n            if let explanation = subview.containerValues.settingsRowDisabledExplanation {\n                explanation\n                    .font(.footnote)\n                    .foregroundStyle(.secondary)\n            }\n        }\n        .padding(.vertical, theme.metrics.standardSpacing)\n    }\n}\n\n#if DEBUG\nprivate struct SettingsSectionPreview: View {\n    var marketingAllowed = false\n    var disableAllRows = false\n\n    @State private var alertsEnabled = true\n    @State private var summaryEnabled = false\n    @State private var marketingEnabled = false\n    @State private var currency = \"KWD\"\n\n    var body: some View {\n        ScrollView {\n            SettingsSection(\n                \"Notifications\",\n                footer: Text(\"Quiet hours apply to every channel.\")\n            ) {\n                Toggle(\"Transaction alerts\", isOn: $alertsEnabled)\n                    .settingsRowDescription(\n                        Text(\"A push notification for every card transaction.\")\n                    )\n                    .settingsRowDisabled(disableAllRows)\n\n                Toggle(\"Weekly summary\", isOn: $summaryEnabled)\n                    .settingsRowDisabled(disableAllRows)\n\n                Toggle(\"Marketing messages\", isOn: $marketingEnabled)\n                    .settingsRowDisabled(\n                        !marketingAllowed,\n                        explanation: Text(\"Managed by your organization's privacy policy.\")\n                    )\n\n                LabeledContent(\"Currency\") {\n                    Picker(\"Currency\", selection: $currency) {\n                        Text(\"Kuwaiti dinar\").tag(\"KWD\")\n                        Text(\"US dollar\").tag(\"USD\")\n                    }\n                    .registrySelect()\n                }\n                .settingsRowDisabled(disableAllRows)\n\n                Button(role: .destructive) {\n                } label: {\n                    Text(\"Sign out\")\n                        .frame(maxWidth: .infinity)\n                }\n                .buttonStyle(.registry)\n                .settingsRowDisabled(disableAllRows)\n            }\n            .padding()\n        }\n    }\n}\n\n/// Proves subview flattening: `ForEach`-emitted rows each get their own chrome\n/// and separators, and a container value applied to the `ForEach` reaches every\n/// emitted subview.\nprivate struct SettingsSectionGroupedRowsPreview: View {\n    struct Channel: Identifiable {\n        let id: String\n        let name: String\n        var enabled: Bool\n    }\n\n    @State private var channels = [\n        Channel(id: \"push\", name: \"Push\", enabled: true),\n        Channel(id: \"email\", name: \"Email\", enabled: false),\n        Channel(id: \"sms\", name: \"SMS\", enabled: false)\n    ]\n\n    var body: some View {\n        ScrollView {\n            SettingsSection(\"Channels\") {\n                ForEach($channels) { $channel in\n                    Toggle(channel.name, isOn: $channel.enabled)\n                }\n                .settingsRowDescription(Text(\"Delivered while quiet hours are off.\"))\n            }\n            .padding()\n        }\n    }\n}\n\n#Preview(\"Settings Section\") {\n    SettingsSectionPreview()\n}\n\n#Preview(\"Settings Section Disabled Rows\") {\n    SettingsSectionPreview(disableAllRows: true)\n}\n\n#Preview(\"Settings Section Grouped Rows\") {\n    SettingsSectionGroupedRowsPreview()\n}\n\n#Preview(\"Settings Section Dark\") {\n    SettingsSectionPreview()\n        .preferredColorScheme(.dark)\n}\n\n#Preview(\"Settings Section Right to Left\") {\n    SettingsSectionPreview()\n        .environment(\\.layoutDirection, .rightToLeft)\n}\n\n#Preview(\"Settings Section Accessibility Size\") {\n    SettingsSectionPreview()\n        .environment(\\.dynamicTypeSize, .accessibility3)\n}\n#endif\n",
+      "source": "import Foundation\nimport SwiftUI\nimport SweetUIFoundations\n\n// MARK: - Per-row values rows communicate to their SettingsSection container\n\npublic extension ContainerValues {\n    /// A caller-prepared secondary line ``SettingsSection`` renders under the row's control.\n    @Entry var settingsRowDescription: Text? = nil\n\n    /// A caller-prepared explanation ``SettingsSection`` renders under a disabled row's control.\n    @Entry var settingsRowDisabledExplanation: Text? = nil\n}\n\npublic extension View {\n    /// Adds a secondary description line under this row inside ``SettingsSection``.\n    ///\n    /// Apply to a row's top-level view. A view that emits multiple subviews\n    /// (`Group`, `ForEach`) attaches the value to each emitted subview.\n    func settingsRowDescription(_ description: Text) -> some View {\n        containerValue(\\.settingsRowDescription, description)\n    }\n\n    /// Disables this row while keeping its chrome legible and the control announced\n    /// as disabled, optionally rendering a visible explanation under the control.\n    /// When `isDisabled` is false the explanation is cleared, so an enabled row with\n    /// an explanation is unrepresentable.\n    func settingsRowDisabled(\n        _ isDisabled: Bool = true,\n        explanation: Text? = nil\n    ) -> some View {\n        disabled(isDisabled)\n            .containerValue(\\.settingsRowDisabledExplanation, isDisabled ? explanation : nil)\n    }\n}\n\n// MARK: - Section\n\n/// A source-owned settings block that renders caller-provided native setting rows in a\n/// ``ListGroup``: the title is the header band, the footer is the footer band, and a rule\n/// stands between each two rows.\n///\n/// The caller keeps every native control visible in `content` and owns every value\n/// through bindings. The block does not own a `ScrollView`, navigation container,\n/// or maximum width. Toggles default to `.toggleStyle(.switch)` container-wide;\n/// a row can restyle locally because the closer style wins.\npublic struct SettingsSection<Content: View>: View {\n    private let title: LocalizedStringResource\n    private let footer: Text?\n    private let content: Content\n\n    public init(\n        _ title: LocalizedStringResource,\n        footer: Text? = nil,\n        @ViewBuilder content: () -> Content\n    ) {\n        self.title = title\n        self.footer = footer\n        self.content = content()\n    }\n\n    public var body: some View {\n        ListGroup {\n            Group(subviews: content) { subviews in\n                ForEach(subviews) { subview in\n                    SettingsSectionRow(subview: subview)\n                }\n            }\n        } header: {\n            Text(title)\n        } footer: {\n            if let footer {\n                footer\n            }\n        }\n        .toggleStyle(.switch)\n        .registryItem(\"settings-section\")\n    }\n}\n\n/// Private row chrome: renders one caller subview with its description and disabled\n/// explanation kept outside the disabled subtree so they stay fully legible. The list\n/// group gives the row its insets.\nprivate struct SettingsSectionRow: View {\n    @Environment(\\.registryTheme) private var theme\n\n    let subview: Subview\n\n    var body: some View {\n        VStack(alignment: .leading, spacing: theme.metrics.compactSpacing / 2) {\n            subview\n                .frame(maxWidth: .infinity, alignment: .leading)\n                .frame(minHeight: RegistryMetrics.minimumHitSize)\n\n            if let description = subview.containerValues.settingsRowDescription {\n                description\n                    .font(.footnote)\n                    .foregroundStyle(.secondary)\n            }\n\n            if let explanation = subview.containerValues.settingsRowDisabledExplanation {\n                explanation\n                    .font(.footnote)\n                    .foregroundStyle(.secondary)\n            }\n        }\n    }\n}\n\n#if DEBUG\nprivate struct SettingsSectionPreview: View {\n    var marketingAllowed = false\n    var disableAllRows = false\n\n    @State private var alertsEnabled = true\n    @State private var summaryEnabled = false\n    @State private var marketingEnabled = false\n    @State private var currency = \"KWD\"\n\n    var body: some View {\n        ScrollView {\n            SettingsSection(\n                \"Notifications\",\n                footer: Text(\"Quiet hours apply to every channel.\")\n            ) {\n                Toggle(\"Transaction alerts\", isOn: $alertsEnabled)\n                    .settingsRowDescription(\n                        Text(\"A push notification for every card transaction.\")\n                    )\n                    .settingsRowDisabled(disableAllRows)\n\n                Toggle(\"Weekly summary\", isOn: $summaryEnabled)\n                    .settingsRowDisabled(disableAllRows)\n\n                Toggle(\"Marketing messages\", isOn: $marketingEnabled)\n                    .settingsRowDisabled(\n                        !marketingAllowed,\n                        explanation: Text(\"Managed by your organization's privacy policy.\")\n                    )\n\n                LabeledContent(\"Currency\") {\n                    Picker(\"Currency\", selection: $currency) {\n                        Text(\"Kuwaiti dinar\").tag(\"KWD\")\n                        Text(\"US dollar\").tag(\"USD\")\n                    }\n                    .registrySelect()\n                }\n                .settingsRowDisabled(disableAllRows)\n\n                Button(role: .destructive) {\n                } label: {\n                    Text(\"Sign out\")\n                        .frame(maxWidth: .infinity)\n                }\n                .buttonStyle(.registry)\n                .settingsRowDisabled(disableAllRows)\n            }\n            .padding()\n        }\n    }\n}\n\n/// Proves subview flattening: `ForEach`-emitted rows each get their own chrome\n/// and separators, and a container value applied to the `ForEach` reaches every\n/// emitted subview.\nprivate struct SettingsSectionGroupedRowsPreview: View {\n    struct Channel: Identifiable {\n        let id: String\n        let name: String\n        var enabled: Bool\n    }\n\n    @State private var channels = [\n        Channel(id: \"push\", name: \"Push\", enabled: true),\n        Channel(id: \"email\", name: \"Email\", enabled: false),\n        Channel(id: \"sms\", name: \"SMS\", enabled: false)\n    ]\n\n    var body: some View {\n        ScrollView {\n            SettingsSection(\"Channels\") {\n                ForEach($channels) { $channel in\n                    Toggle(channel.name, isOn: $channel.enabled)\n                }\n                .settingsRowDescription(Text(\"Delivered while quiet hours are off.\"))\n            }\n            .padding()\n        }\n    }\n}\n\n#Preview(\"Settings Section\") {\n    SettingsSectionPreview()\n}\n\n#Preview(\"Settings Section Disabled Rows\") {\n    SettingsSectionPreview(disableAllRows: true)\n}\n\n#Preview(\"Settings Section Grouped Rows\") {\n    SettingsSectionGroupedRowsPreview()\n}\n\n#Preview(\"Settings Section Dark\") {\n    SettingsSectionPreview()\n        .preferredColorScheme(.dark)\n}\n\n#Preview(\"Settings Section Right to Left\") {\n    SettingsSectionPreview()\n        .environment(\\.layoutDirection, .rightToLeft)\n}\n\n#Preview(\"Settings Section Accessibility Size\") {\n    SettingsSectionPreview()\n        .environment(\\.dynamicTypeSize, .accessibility3)\n}\n#endif\n",
       "previewName": "Settings Section",
       "screenshots": {
         "light": "/images/items/settings-section-light.png",
@@ -3857,8 +3987,12 @@
           "version": "0.5.2"
         },
         {
+          "name": "tone",
+          "version": "0.1.0"
+        },
+        {
           "name": "card",
-          "version": "0.2.1"
+          "version": "0.3.0"
         },
         {
           "name": "checkbox",
@@ -4436,6 +4570,60 @@
       "wideScreenshots": {
         "light": "/images/ipad/toggle-group-ipad-light.png",
         "dark": "/images/ipad/toggle-group-ipad-dark.png"
+      },
+      "requirements": [
+        {
+          "instruction": "add package https://github.com/mangobyte-dev/sweetui.git (from 0.5.0 up to the next minor version) and link product SweetUIFoundations",
+          "manifest": "// Package.swift\ndependencies: [\n    .package(url: \"https://github.com/mangobyte-dev/sweetui.git\", .upToNextMinor(from: \"0.5.0\"))\n]\n\n// In the consuming target's dependencies:\n.product(name: \"SweetUIFoundations\", package: \"sweetui\")",
+          "xcode": "In an Xcode app project instead, choose File > Add Package Dependency, enter https://github.com/mangobyte-dev/sweetui.git with the same version rule, and add the SweetUIFoundations product to your app target"
+        }
+      ]
+    },
+    {
+      "name": "tone",
+      "kind": "component",
+      "version": "0.1.0",
+      "description": "Semantic tones (neutral, secondary, accent, positive, negative, warning, info): one word, one colour on badge, card, list-group; colours text and symbols.",
+      "usage": "Label(\"Completed\", systemImage: \"checkmark.seal\")\n    .registryForeground(.positive)\n\nLabel(\"Check the card\", systemImage: \"exclamationmark.triangle\")\n    .registryForeground(.warning)\n    .registryTonePalette(RegistryTonePalette(warning: .orange, info: .blue))",
+      "docs": null,
+      "tags": [
+        "tone",
+        "semantic",
+        "color",
+        "status",
+        "foreground"
+      ],
+      "aliases": [
+        "semantic-color",
+        "status-color",
+        "variant"
+      ],
+      "platforms": [
+        "iOS 26.0+"
+      ],
+      "dependencies": [],
+      "installOrder": [
+        {
+          "name": "tone",
+          "version": "0.1.0"
+        }
+      ],
+      "accessibility": [
+        "A tone needs a word or a symbol: colour is never the only sign.",
+        "Hue content mixes with the primary colour: contrast holds in light and dark.",
+        "Receiver keeps its native semantics and its text styles."
+      ],
+      "sourcePath": "Registry/sources/components/RegistryTone.swift",
+      "sourceURL": "https://github.com/mangobyte-dev/sweetui/blob/main/Registry/sources/components/RegistryTone.swift",
+      "source": "import SwiftUI\nimport SweetUIFoundations\n\n/// The meaning that a colour carries: a status, an emphasis, or none.\n///\n/// A badge, a card and a list group take a tone, so one word gives one colour on every item.\n/// A tone is never the only sign of a meaning: put a symbol or a word with the colour, for a\n/// reader who does not see the difference between two hues.\npublic enum RegistryTone: Sendable, CaseIterable {\n    /// No meaning: the primary colour on the surface of the theme.\n    case neutral\n    /// Less weight than ``neutral``: the secondary colour on the surface of the theme.\n    case secondary\n    /// The accent of the theme, the tint of the subtree.\n    case accent\n    /// Success and completion: ``RegistryTheme/positive``.\n    case positive\n    /// An error or a destructive result: ``RegistryTheme/negative``.\n    case negative\n    /// Something that needs care: ``RegistryTonePalette/warning``.\n    case warning\n    /// A notice with no judgement: ``RegistryTonePalette/info``.\n    case info\n}\n\n/// The two tone colours that ``RegistryTheme`` does not carry. Set them once beside the theme\n/// with ``SwiftUI/View/registryTonePalette(_:)``.\npublic struct RegistryTonePalette: Sendable {\n    public var warning: Color\n    public var info: Color\n\n    public init(warning: Color = .orange, info: Color = .blue) {\n        self.warning = warning\n        self.info = info\n    }\n}\n\n/// The styles of one tone, resolved against a theme and a palette.\npublic struct RegistryToneStyle {\n    /// Text and symbols on ``softFill`` or on the plain surface.\n    public let content: AnyShapeStyle\n    /// The fill of a soft badge and of a toned band.\n    public let softFill: AnyShapeStyle\n    /// The outline of a toned container.\n    public let stroke: AnyShapeStyle\n    /// The fill of a solid badge.\n    public let solidFill: AnyShapeStyle\n    /// Text and symbols on ``solidFill``.\n    public let onSolid: AnyShapeStyle\n}\n\npublic extension RegistryTone {\n    /// The styles of this tone for a theme and a palette.\n    ///\n    /// The content colour of a hue is the hue mixed with the primary colour, so text on the\n    /// soft fill keeps its contrast in light and in dark appearance.\n    func style(theme: RegistryTheme, palette: RegistryTonePalette) -> RegistryToneStyle {\n        switch self {\n        case .neutral:\n            RegistryToneStyle(\n                content: AnyShapeStyle(.primary),\n                softFill: AnyShapeStyle(theme.surface),\n                stroke: AnyShapeStyle(theme.border),\n                solidFill: AnyShapeStyle(.primary),\n                onSolid: AnyShapeStyle(.background)\n            )\n        case .secondary:\n            RegistryToneStyle(\n                content: AnyShapeStyle(.secondary),\n                softFill: AnyShapeStyle(theme.surface),\n                stroke: AnyShapeStyle(theme.border),\n                solidFill: AnyShapeStyle(.secondary),\n                onSolid: AnyShapeStyle(.background)\n            )\n        case .accent:\n            RegistryToneStyle(\n                // An accent that the theme declares mixes like a hue. An inherited tint is a\n                // style, not a colour, so it stays as it is.\n                content: theme.accent.map { AnyShapeStyle($0.mix(with: .primary, by: 0.35)) } ?? AnyShapeStyle(TintShapeStyle()),\n                softFill: AnyShapeStyle(TintShapeStyle().opacity(0.14)),\n                stroke: AnyShapeStyle(TintShapeStyle().opacity(0.45)),\n                solidFill: AnyShapeStyle(TintShapeStyle()),\n                onSolid: AnyShapeStyle(theme.onAccent)\n            )\n        case .positive:\n            Self.hue(theme.positive, onSolid: .white)\n        case .negative:\n            Self.hue(theme.negative, onSolid: .white)\n        case .warning:\n            // A warning hue is light: black text keeps its contrast on the solid fill.\n            Self.hue(palette.warning, onSolid: .black)\n        case .info:\n            Self.hue(palette.info, onSolid: .white)\n        }\n    }\n\n    private static func hue(_ color: Color, onSolid: Color) -> RegistryToneStyle {\n        RegistryToneStyle(\n            content: AnyShapeStyle(color.mix(with: .primary, by: 0.35)),\n            softFill: AnyShapeStyle(color.opacity(0.16)),\n            stroke: AnyShapeStyle(color.opacity(0.5)),\n            solidFill: AnyShapeStyle(color),\n            onSolid: AnyShapeStyle(onSolid)\n        )\n    }\n}\n\npublic extension EnvironmentValues {\n    @Entry var registryTonePalette = RegistryTonePalette()\n}\n\npublic extension View {\n    /// Gives the text and the symbols of the receiver the colour of a tone.\n    func registryForeground(_ tone: RegistryTone) -> some View {\n        modifier(RegistryToneForegroundModifier(tone: tone))\n    }\n\n    /// Sets the warning and the info colour of the tones below the receiver. Apply once at the\n    /// root, beside the theme.\n    func registryTonePalette(_ palette: RegistryTonePalette) -> some View {\n        environment(\\.registryTonePalette, palette)\n    }\n}\n\nprivate struct RegistryToneForegroundModifier: ViewModifier {\n    @Environment(\\.registryTheme) private var theme\n    @Environment(\\.registryTonePalette) private var palette\n\n    let tone: RegistryTone\n\n    func body(content: Content) -> some View {\n        content\n            .foregroundStyle(tone.style(theme: theme, palette: palette).content)\n            .registryItem(\"tone\")\n    }\n}\n\nprivate struct RegistryTonePreview: View {\n    private let tones: [(RegistryTone, String, String)] = [\n        (.neutral, \"Neutral\", \"circle\"),\n        (.secondary, \"Secondary\", \"circle.dotted\"),\n        (.accent, \"Accent\", \"star\"),\n        (.positive, \"Positive\", \"checkmark.seal\"),\n        (.negative, \"Negative\", \"xmark.octagon\"),\n        (.warning, \"Warning\", \"exclamationmark.triangle\"),\n        (.info, \"Info\", \"info.circle\"),\n    ]\n\n    var body: some View {\n        VStack(alignment: .leading, spacing: 12) {\n            ForEach(tones, id: \\.1) { tone, name, symbol in\n                Label(name, systemImage: symbol)\n                    .registryForeground(tone)\n            }\n        }\n        .padding()\n    }\n}\n\n#Preview(\"Tone\") {\n    RegistryTonePreview()\n        .tint(.indigo)\n}\n\n#Preview(\"Tone Dark\") {\n    RegistryTonePreview()\n        .tint(.indigo)\n        .preferredColorScheme(.dark)\n}\n\n#Preview(\"Tone Right to Left\") {\n    Label(\"صحيح\", systemImage: \"checkmark.seal\")\n        .registryForeground(.positive)\n        .environment(\\.layoutDirection, .rightToLeft)\n        .padding()\n}\n\n#Preview(\"Tone Accessibility Size\") {\n    RegistryTonePreview()\n        .tint(.indigo)\n        .dynamicTypeSize(.accessibility3)\n}\n",
+      "previewName": "Tone",
+      "screenshots": {
+        "light": "/images/items/tone-light.png",
+        "dark": "/images/items/tone-dark.png"
+      },
+      "wideScreenshots": {
+        "light": null,
+        "dark": null
       },
       "requirements": [
         {

@@ -54,7 +54,7 @@ public struct FrontDoor: View {
             .overlay { shape.stroke(theme.border, lineWidth: theme.metrics.borderWidth) }
             .overlay(alignment: .topTrailing) {
                 Text("Live")
-                    .registryBadge(.destructive)
+                    .registryBadge(.negative)
                     .padding(theme.metrics.compactSpacing)
             }
             .accessibilityElement(children: .ignore)

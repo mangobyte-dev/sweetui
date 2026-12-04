@@ -18,7 +18,7 @@ public struct AnalyticsCard: View {
                     Text("418.2K Visitors")
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
-                    Text("+10%").registryBadge()
+                    Text("+10%").registryBadge(.accent)
                 }
 
                 Chart(points) { point in

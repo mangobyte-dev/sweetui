@@ -67,7 +67,7 @@ AuthForm(
 - Kind: block
 - Version: 0.3.2
 - Platforms: iOS 26.0+
-- Installs in order: [input](input.md) 0.5.1, [button](button.md) 0.5.2, [card](card.md) 0.2.1, [auth-form](auth-form.md) 0.3.2
+- Installs in order: [input](input.md) 0.5.1, [button](button.md) 0.5.2, [tone](tone.md) 0.1.0, [card](card.md) 0.3.0, [auth-form](auth-form.md) 0.3.2
 - Accessibility contract:
   - Fields need accessibilityLabel = title (iOS 27: label+prompt alone shows placeholder, unnamed once typed).
   - Focus: identity, password. Next key: identity to password. Return: submits.

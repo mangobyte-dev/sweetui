@@ -1,18 +1,20 @@
 {
   "$schema": "../schema.json",
   "schemaVersion": 1,
-  "version": "0.2.1",
+  "version": "0.3.0",
   "name": "card",
   "kind": "component",
-  "description": "Styles GroupBox: bordered surface, adaptive label, content spacing.",
-  "usage": "GroupBox {\n    Text(\"Manage billing and renewal details from your account settings.\")\n} label: {\n    Label(\"Subscription\", systemImage: \"creditcard.fill\")\n}\n.groupBoxStyle(.registryCard)",
+  "description": "Styles GroupBox: label as header band, content as body, one outline; a tone tints header and outline.",
+  "usage": "GroupBox {\n    Text(\"Manage billing and renewal details from your account settings.\")\n} label: {\n    Label(\"Subscription\", systemImage: \"creditcard\")\n}\n.groupBoxStyle(.registryCard)\n\nGroupBox {\n    Text(\"The payment did not go through.\")\n} label: {\n    Label(\"Payment failed\", systemImage: \"xmark.octagon\")\n}\n.groupBoxStyle(.registryCard(.negative))",
   "files": [
     {
       "source": "sources/components/RegistryCardStyle.swift",
       "target": "RegistryCardStyle.swift"
     }
   ],
-  "registryDependencies": [],
+  "registryDependencies": [
+    "tone"
+  ],
   "packageDependencies": [
     {
       "package": "SweetUI",
@@ -45,10 +47,10 @@
     "product-card"
   ],
   "accessibility": [
-    "Preserves reading order (label, content).",
-    "System styles; grows Dynamic Type.",
-    "Leading alignment follows layout direction.",
-    "No interaction/selection added."
+    "Reading order: header, then body; the header reads as a heading.",
+    "A tone needs a symbol or a word in the label: colour is never the only sign.",
+    "System text styles; grows with Dynamic Type.",
+    "Leading alignment follows layout direction; no interaction added."
   ],
   "preview": {
     "source": "sources/components/RegistryCardStyle.swift",
