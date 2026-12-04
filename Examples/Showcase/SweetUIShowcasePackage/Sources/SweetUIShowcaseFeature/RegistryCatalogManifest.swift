@@ -98,6 +98,15 @@ enum RegistryCatalogManifest {
             tags: ["badge", "label", "status", "category", "modifier"]
         ),
         CatalogEntry(
+            name: "badge-group",
+            kind: "component",
+            version: "0.1.0",
+            description: "Related facts joined in one outline, a drawn rule between each two; controlSize sets the size. iOS: no native badge group.",
+            usage: "BadgeGroup {\n    Text(\"Sources 3\")\n    Text(\"Works 12\")\n}\n\nBadgeGroup {\n    Text(\"Died 198\")\n    Label(\"Mecca\", systemImage: \"mappin\")\n}\n.controlSize(.small)",
+            dependencies: [],
+            tags: ["badge", "group", "facts", "metadata", "status"]
+        ),
+        CatalogEntry(
             name: "breadcrumb",
             kind: "component",
             version: "0.1.2",

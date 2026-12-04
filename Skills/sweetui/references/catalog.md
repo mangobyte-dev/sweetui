@@ -2,7 +2,7 @@
 
 # SweetUI catalog
 
-76 items you copy into your app and own. Install the `sweetui` tool with `brew install mangobyte-dev/tap/sweetui`; it fetches the pinned registry snapshot on first use, and `--registry <path to a clone>` points it at a checkout instead. Components and blocks install with one command:
+77 items you copy into your app and own. Install the `sweetui` tool with `brew install mangobyte-dev/tap/sweetui`; it fetches the pinned registry snapshot on first use, and `--registry <path to a clone>` points it at a checkout instead. Components and blocks install with one command:
 
 ```sh
 sweetui install <name> --destination Sources/YourFeature/Components
@@ -26,7 +26,7 @@ Compositions of components. Installing one installs its whole closure
 - [settings-section](settings-section.md): Composes select, separator, button; structure, separators, messages, caller-owned toggle/picker/action rows.
 - [signup-form](signup-form.md): Composes input, button, card, checkbox; caller owns fields, validation, terms, submission state.
 
-## Components (39)
+## Components (40)
 
 One installable style, modifier, or view each
 
@@ -35,6 +35,7 @@ One installable style, modifier, or view each
 - [attachment](attachment.md): Row: square media, name, detail, caller actions. States: idle, uploading, processing, failed, completed.
 - [avatar](avatar.md): Identity image, circular; initials/symbol fallback. Sizes via controlSize; needs label.
 - [badge](badge.md): Primary, secondary, outline, positive, destructive: Text/Label treatments.
+- [badge-group](badge-group.md): Related facts joined in one outline, a drawn rule between each two; controlSize sets the size. iOS: no native badge group.
 - [breadcrumb](breadcrumb.md): Horizontal nav trail: chevron separators, current page; overflow holds excess crumbs. iOS: no native breadcrumb.
 - [bubble](bubble.md): Wraps text: incoming, outgoing, muted; aligns with message row.
 - [button](button.md): Styles SwiftUI buttons: shadcn-inspired variants; preserves roles, sizing.

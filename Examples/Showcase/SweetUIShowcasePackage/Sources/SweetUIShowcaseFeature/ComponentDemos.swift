@@ -58,6 +58,38 @@ struct BadgeDemo: View {
     }
 }
 
+struct BadgeGroupDemo: View {
+    var body: some View {
+        DemoSurface {
+            DemoRow {
+                BadgeGroup {
+                    Text("Sources 3")
+                    Text("Works 12")
+                }
+                .controlSize(.large)
+            }
+            DemoRow {
+                BadgeGroup {
+                    Text("Class 8")
+                    Text("Died 198")
+                    Label("Mecca", systemImage: "mappin")
+                }
+            }
+            DemoRow {
+                BadgeGroup {
+                    Text("Places 5")
+                    Text("Chains 7")
+                }
+                .controlSize(.small)
+                BadgeGroup {
+                    Text("Weak")
+                }
+                .controlSize(.mini)
+            }
+        }
+    }
+}
+
 struct ButtonDemo: View {
     var body: some View {
         DemoSurface {

@@ -148,6 +148,10 @@
   background, as WCAG 2.2 ratios in light and dark with `passes` against 4.5:1. The key appears only
   when there is something to measure, so a code with a system accent prints what it always did; the
   Tune measures system accents on the device.
+- `badge-group` 0.1.0: `BadgeGroup { }` joins related facts in one outlined shape with a drawn rule
+  between each two, in place of a separator character between them ("3 · 12"). Each view of the
+  content is one segment, `controlSize` sets the size from mini to large, and the group is one
+  accessibility element that reads its facts in order. iOS has no native badge group.
 
 ### Deprecated
 
@@ -232,6 +236,10 @@
   compile (`build-for-testing`), but they have not run: the pinned iPhone 17 is not on the release
   machine, whose only runtime is iOS 27.1 with the iPhone Duo, and its cover display puts the tab bar
   in a side strip, so the catalog's UI tests fail there ("The Components tab must exist").
+- `badge-group`: its captures come from the iPhone Duo cover display, because the pinned iPhone 17
+  is not on this machine. The Showcase UI suite did not run for it. The Showcase feature tests pass
+  on the iPhone Duo simulator (the selection sweep counts the item), and one consuming app uses the
+  item.
 
 ## 0.6.1 (2026-12-04)
 

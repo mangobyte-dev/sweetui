@@ -94,6 +94,23 @@ Label("Completed", systemImage: "checkmark.circle.fill")
 ```
 
 
+### badge-group (component 0.1.0)
+
+
+```swift
+BadgeGroup {
+    Text("Sources 3")
+    Text("Works 12")
+}
+
+BadgeGroup {
+    Text("Died 198")
+    Label("Mecca", systemImage: "mappin")
+}
+.controlSize(.small)
+```
+
+
 ### breadcrumb (component 0.1.2)
 
 

@@ -28,6 +28,13 @@
       "sourceDigest": "sha256:0a6f174db0816c934fcdc84eb8284039793265d512560ced274e1d77090fc418",
       "version": "0.2.1"
     },
+    "BadgeGroup.swift": {
+      "base": "bases/473a43cd8e8baf4ba2959fdf45f2cd6fbd1778f83d9b438447ffd5eb3f062982.base",
+      "installedDigest": "sha256:b3dd2738185fb53f9da56ac26247e010250ff2224f3e2dff3377156fe246a339",
+      "item": "badge-group",
+      "sourceDigest": "sha256:b3dd2738185fb53f9da56ac26247e010250ff2224f3e2dff3377156fe246a339",
+      "version": "0.1.0"
+    },
     "Breadcrumb.swift": {
       "base": "bases/00aa1d3117261e6ebcfe6cedb98c212262e4142e72015216d27181c2a9950dc5.base",
       "installedDigest": "sha256:ff1579a625a8c546bd21d12000efe2d3565f4bb0515f7a1b480772608e6ae4a6",
@@ -961,6 +968,22 @@
       ],
       "registryDependencies": [],
       "version": "0.3.2"
+    },
+    "badge-group": {
+      "packageDependencies": [
+        {
+          "package": "SweetUI",
+          "product": "SweetUIFoundations",
+          "requirement": "0.x",
+          "sourceURL": "https://github.com/mangobyte-dev/sweetui.git",
+          "swiftPM": {
+            "kind": "upToNextMinor",
+            "minimumVersion": "0.5.0"
+          }
+        }
+      ],
+      "registryDependencies": [],
+      "version": "0.1.0"
     },
     "breadcrumb": {
       "packageDependencies": [

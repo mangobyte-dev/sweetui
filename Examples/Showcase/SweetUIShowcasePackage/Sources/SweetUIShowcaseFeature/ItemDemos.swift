@@ -9,6 +9,7 @@ enum ItemDemos {
     static func demo(for name: String) -> AnyView? {
         switch name {
         case "badge": AnyView(BadgeDemo())
+        case "badge-group": AnyView(BadgeGroupDemo())
         case "button": AnyView(ButtonDemo())
         case "button-group": AnyView(ButtonGroupDemo())
         case "card": AnyView(CardDemo())

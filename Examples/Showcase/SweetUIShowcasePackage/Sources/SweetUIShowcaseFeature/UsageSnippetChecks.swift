@@ -138,6 +138,21 @@ private struct UsageSnippet_Badge: View {
     }
 }
 
+// MARK: badge-group
+private struct UsageSnippet_BadgeGroup: View {
+    var body: some View {
+        BadgeGroup {
+            Text("Sources 3")
+            Text("Works 12")
+        }
+        BadgeGroup {
+            Text("Died 198")
+            Label("Mecca", systemImage: "mappin")
+        }
+        .controlSize(.small)
+    }
+}
+
 // MARK: breadcrumb
 private struct UsageSnippet_Breadcrumb: View {
     var body: some View {

@@ -7,6 +7,7 @@
     "items/button.json",
     "items/button-group.json",
     "items/badge.json",
+    "items/badge-group.json",
     "items/card.json",
     "items/checkbox.json",
     "items/input.json",

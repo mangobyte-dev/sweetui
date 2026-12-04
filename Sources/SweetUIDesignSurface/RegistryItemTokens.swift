@@ -19,6 +19,7 @@ public enum RegistryItemTokens {
             "auth-form": ["border", "borderWidth", "cardRadius", "compactSpacing", "controlHorizontalPadding", "controlRadius", "disabledOpacity", "emphasizedBorderWidth", "negative", "onAccent", "standardSpacing", "surface"],
             "avatar": ["border", "borderWidth", "surface"],
             "badge": ["border", "borderWidth", "compactRadius", "compactSpacing", "negative", "positive", "surface"],
+            "badge-group": ["border", "borderWidth", "compactRadius", "compactSpacing", "standardSpacing"],
             "breadcrumb": ["compactSpacing"],
             "bubble": ["border", "borderWidth", "cardRadius", "compactSpacing", "onAccent", "standardSpacing", "surface"],
             "button": ["border", "borderWidth", "controlRadius", "disabledOpacity", "negative", "onAccent", "surface"],

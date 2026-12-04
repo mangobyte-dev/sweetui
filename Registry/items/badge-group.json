@@ -1,0 +1,59 @@
+{
+  "$schema": "../schema.json",
+  "schemaVersion": 1,
+  "version": "0.1.0",
+  "name": "badge-group",
+  "kind": "component",
+  "description": "Related facts joined in one outline, a drawn rule between each two; controlSize sets the size. iOS: no native badge group.",
+  "usage": "BadgeGroup {\n    Text(\"Sources 3\")\n    Text(\"Works 12\")\n}\n\nBadgeGroup {\n    Text(\"Died 198\")\n    Label(\"Mecca\", systemImage: \"mappin\")\n}\n.controlSize(.small)",
+  "files": [
+    {
+      "source": "sources/components/BadgeGroup.swift",
+      "target": "BadgeGroup.swift"
+    }
+  ],
+  "registryDependencies": [],
+  "packageDependencies": [
+    {
+      "package": "SweetUI",
+      "product": "SweetUIFoundations",
+      "requirement": "0.x",
+      "sourceURL": "https://github.com/mangobyte-dev/sweetui.git",
+      "swiftPM": {
+        "kind": "upToNextMinor",
+        "minimumVersion": "0.5.0"
+      }
+    }
+  ],
+  "platforms": [
+    {
+      "name": "iOS",
+      "minimumVersion": "26.0"
+    }
+  ],
+  "tags": [
+    "badge",
+    "group",
+    "facts",
+    "metadata",
+    "status"
+  ],
+  "aliases": [
+    "badges",
+    "grouped-badges"
+  ],
+  "accessibility": [
+    "One element; facts read in order, no word for the rules.",
+    "One line; text shortens before the group passes its width.",
+    "System text styles; grows with Dynamic Type; controlSize sets the size.",
+    "Inherits layout direction: the first fact leads."
+  ],
+  "preview": {
+    "source": "sources/components/BadgeGroup.swift",
+    "name": "Badge Group",
+    "screenshots": [
+      "docs/images/items/badge-group-light.png",
+      "docs/images/items/badge-group-dark.png"
+    ]
+  }
+}

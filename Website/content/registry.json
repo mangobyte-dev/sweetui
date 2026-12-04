@@ -2,7 +2,7 @@
   "name": "SweetUI",
   "repositoryURL": "https://github.com/mangobyte-dev/sweetui",
   "counts": {
-    "component": 39,
+    "component": 40,
     "block": 11,
     "recipe": 26
   },
@@ -598,6 +598,60 @@
       "wideScreenshots": {
         "light": "/images/ipad/badge-ipad-light.png",
         "dark": "/images/ipad/badge-ipad-dark.png"
+      },
+      "requirements": [
+        {
+          "instruction": "add package https://github.com/mangobyte-dev/sweetui.git (from 0.5.0 up to the next minor version) and link product SweetUIFoundations",
+          "manifest": "// Package.swift\ndependencies: [\n    .package(url: \"https://github.com/mangobyte-dev/sweetui.git\", .upToNextMinor(from: \"0.5.0\"))\n]\n\n// In the consuming target's dependencies:\n.product(name: \"SweetUIFoundations\", package: \"sweetui\")",
+          "xcode": "In an Xcode app project instead, choose File > Add Package Dependency, enter https://github.com/mangobyte-dev/sweetui.git with the same version rule, and add the SweetUIFoundations product to your app target"
+        }
+      ]
+    },
+    {
+      "name": "badge-group",
+      "kind": "component",
+      "version": "0.1.0",
+      "description": "Related facts joined in one outline, a drawn rule between each two; controlSize sets the size. iOS: no native badge group.",
+      "usage": "BadgeGroup {\n    Text(\"Sources 3\")\n    Text(\"Works 12\")\n}\n\nBadgeGroup {\n    Text(\"Died 198\")\n    Label(\"Mecca\", systemImage: \"mappin\")\n}\n.controlSize(.small)",
+      "docs": null,
+      "tags": [
+        "badge",
+        "group",
+        "facts",
+        "metadata",
+        "status"
+      ],
+      "aliases": [
+        "badges",
+        "grouped-badges"
+      ],
+      "platforms": [
+        "iOS 26.0+"
+      ],
+      "dependencies": [],
+      "installOrder": [
+        {
+          "name": "badge-group",
+          "version": "0.1.0"
+        }
+      ],
+      "accessibility": [
+        "One element; facts read in order, no word for the rules.",
+        "One line; text shortens before the group passes its width.",
+        "System text styles; grows with Dynamic Type; controlSize sets the size.",
+        "Inherits layout direction: the first fact leads."
+      ],
+      "sourcePath": "Registry/sources/components/BadgeGroup.swift",
+      "sourceURL": "https://github.com/mangobyte-dev/sweetui/blob/main/Registry/sources/components/BadgeGroup.swift",
+      "source": "import SwiftUI\nimport SweetUIFoundations\n\n/// Related facts side by side in one outlined shape, with a rule between each two. iOS has no\n/// native control for a group of badges: `ControlGroup` is for controls, and a row of single\n/// badges parts the facts that belong together. A separator character between facts (\"3 · 12\")\n/// is text, so a screen reader speaks it and a translator moves it; the rule here is drawn.\n///\n/// Each view of the content is one segment. The group is one line: its text gets shorter\n/// before the group grows past the width that it is given. `controlSize` sets the size.\npublic struct BadgeGroup<Content: View>: View {\n    @Environment(\\.registryTheme) private var theme\n    @Environment(\\.controlSize) private var controlSize\n\n    private let content: Content\n\n    /// - Parameter content: The facts, one `Text` or `Label` for each segment.\n    public init(@ViewBuilder content: () -> Content) {\n        self.content = content()\n    }\n\n    public var body: some View {\n        let shape = RoundedRectangle(cornerRadius: theme.metrics.compactRadius, style: .continuous)\n\n        HStack(spacing: 0) {\n            Group(subviews: content) { segments in\n                ForEach(segments) { segment in\n                    segment\n                        .padding(.horizontal, horizontalInset)\n                        .padding(.vertical, verticalInset)\n                        .overlay(alignment: .leading) {\n                            // The rule stands at the leading edge of every segment but the first.\n                            if segment.id != segments.first?.id {\n                                Rectangle()\n                                    .fill(theme.border)\n                                    .frame(width: theme.metrics.borderWidth)\n                            }\n                        }\n                }\n            }\n        }\n        .font(font.weight(.medium))\n        .lineLimit(1)\n        .foregroundStyle(.primary)\n        .overlay {\n            shape.stroke(theme.border, lineWidth: theme.metrics.borderWidth)\n        }\n        // One element: the facts read in their order, with no word for the rules.\n        .accessibilityElement(children: .combine)\n        .registryItem(\"badge-group\")\n    }\n\n    private var font: Font {\n        switch controlSize {\n        case .mini: .caption2\n        case .small: .caption\n        case .large, .extraLarge: .subheadline\n        default: .footnote\n        }\n    }\n\n    private var horizontalInset: CGFloat {\n        switch controlSize {\n        case .mini, .small: theme.metrics.compactSpacing\n        case .large, .extraLarge: theme.metrics.standardSpacing\n        default: theme.metrics.compactSpacing * 1.5\n        }\n    }\n\n    private var verticalInset: CGFloat {\n        switch controlSize {\n        case .large, .extraLarge: theme.metrics.compactSpacing * 1.5\n        default: theme.metrics.compactSpacing\n        }\n    }\n}\n\nprivate struct BadgeGroupPreview: View {\n    var body: some View {\n        VStack(alignment: .leading, spacing: 16) {\n            BadgeGroup {\n                Text(\"Sources 3\")\n                Text(\"Works 12\")\n            }\n            .controlSize(.large)\n\n            BadgeGroup {\n                Text(\"Class 8\")\n                Text(\"Died 198\")\n                Label(\"Mecca\", systemImage: \"mappin\")\n            }\n\n            BadgeGroup {\n                Text(\"Places 5\")\n                Text(\"Chains 7\")\n            }\n            .controlSize(.small)\n\n            BadgeGroup {\n                Text(\"Weak\")\n            }\n            .controlSize(.mini)\n        }\n        .padding()\n    }\n}\n\n#Preview(\"Badge Group\") {\n    BadgeGroupPreview()\n        .tint(.indigo)\n}\n\n#Preview(\"Badge Group Dark\") {\n    BadgeGroupPreview()\n        .tint(.indigo)\n        .preferredColorScheme(.dark)\n}\n\n#Preview(\"Badge Group Right to Left\") {\n    BadgeGroup {\n        Text(\"المصادر 3\")\n        Text(\"الأصول 12\")\n    }\n    .environment(\\.layoutDirection, .rightToLeft)\n    .padding()\n}\n\n#Preview(\"Badge Group Accessibility Size\") {\n    BadgeGroupPreview()\n        .tint(.indigo)\n        .dynamicTypeSize(.accessibility3)\n}\n",
+      "previewName": "Badge Group",
+      "screenshots": {
+        "light": "/images/items/badge-group-light.png",
+        "dark": "/images/items/badge-group-dark.png"
+      },
+      "wideScreenshots": {
+        "light": null,
+        "dark": null
       },
       "requirements": [
         {
