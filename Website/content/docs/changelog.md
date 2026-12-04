@@ -233,6 +233,28 @@
   machine, whose only runtime is iOS 27.1 with the iPhone Duo, and its cover display puts the tab bar
   in a side strip, so the catalog's UI tests fail there ("The Components tab must exist").
 
+## 0.6.1 (2026-12-04)
+
+A patch release of the package. Foundations and items do not change, so every item keeps the
+`0.5.0` floor, and a package pinned `.upToNextMinor(from: "0.6.0")` takes it with no change.
+
+### Changed
+
+- `swift-sharing` is `from: "2.9.1"` with its default traits. It was `"2.9.1"..<"2.10.0"` with
+  no traits. A consumer that also holds a library on `swift-sharing` 2.10 could not resolve: with
+  the request for no traits, SwiftPM (Swift 6.4) stops with "exhausted attempts to resolve the
+  dependencies graph" and names `swift-identified-collections`, which `swift-sharing` 2.10 links
+  only under a trait. The reason for the old range is gone: `xctest-dynamic-overlay` 1.13 depends
+  on `swift-issue-reporting` 2, so a graph can hold both identities.
+
+### Known limitations
+
+- The `0.6.1` tool reports `0.6.0` (`sweetui --version`), and the Homebrew tap stays at `0.6.0`.
+- Verified with Xcode 27.1 and Swift 6.4. The package tests ran on macOS with `swift-sharing`
+  2.9.1, the tracked pin. One consumer (kutayib) ran its package tests and built for the simulator
+  with `swift-sharing` 2.10.1 and TCA26 `main`. The Showcase UI suite did not run for this
+  release, and no iOS consumer on `swift-sharing` 2.9.1 was built again.
+
 ## 0.6.0 (2026-10-10)
 
 A minor release that adds iPhone Duo support. Foundations do not change, so every item keeps the
