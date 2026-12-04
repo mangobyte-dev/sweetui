@@ -121,9 +121,9 @@
     },
     "ListGroup.swift": {
       "base": "bases/79d9b28435372e05188cf849cbd961731eb56581c41ce1760f42b12cb4d9c322.base",
-      "installedDigest": "sha256:eb2606fb30b157fb2f5e8ca12e0fdedc5efc7e4709915a8a715f40100e02c82e",
+      "installedDigest": "sha256:31bc2af363a5cdf79f3eafd8057eba1daee315af246729b66026ef72bdca154e",
       "item": "list-group",
-      "sourceDigest": "sha256:eb2606fb30b157fb2f5e8ca12e0fdedc5efc7e4709915a8a715f40100e02c82e",
+      "sourceDigest": "sha256:31bc2af363a5cdf79f3eafd8057eba1daee315af246729b66026ef72bdca154e",
       "version": "0.1.0"
     },
     "MacroProgress.swift": {

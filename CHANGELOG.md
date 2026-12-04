@@ -168,7 +168,9 @@
   lays the rows side by side at one height, and `registryTone(_:)` tints the header band and the
   outline. `registryListGroupRowButton()` makes a `Button` or a `NavigationLink` fill its row, at
   least 44 pt high. A row that performs an action takes the tint from its caller
-  (`.foregroundStyle(.tint)`). iOS draws this grouping only inside a `List` or a `Form`.
+  (`.foregroundStyle(.tint)`). The first view of the header is the title, and only the title is a
+  heading for VoiceOver: a control beside the title keeps its own traits. iOS draws this grouping
+  only inside a `List` or a `Form`.
 
 ### Changed
 

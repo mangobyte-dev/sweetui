@@ -24,7 +24,8 @@ public struct ListGroup<Header: View, Content: View, Footer: View>: View {
     ///   - axis: `.vertical` stacks the rows; `.horizontal` lays them side by side with equal
     ///     heights.
     ///   - content: The rows, one view for each row.
-    ///   - header: The band above the rows. It names the group.
+    ///   - header: The band above the rows. Its first view names the group, and VoiceOver reads
+    ///     that view as a heading. A control beside the title keeps its own traits.
     ///   - footer: The band below the rows, for secondary text.
     public init(
         _ axis: Axis = .vertical,
@@ -53,14 +54,23 @@ public struct ListGroup<Header: View, Content: View, Footer: View>: View {
         VStack(spacing: 0) {
             Group(subviews: header) { parts in
                 if !parts.isEmpty {
-                    HStack(spacing: theme.metrics.compactSpacing) { parts }
-                        .font(.subheadline.weight(.medium))
-                        .foregroundStyle(toned?.content ?? AnyShapeStyle(.primary))
-                        .padding(rowInsets)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .background(toned?.softFill ?? AnyShapeStyle(theme.surface))
-                        .overlay(alignment: .bottom) { rule(toned, axis: .horizontal) }
-                        .accessibilityAddTraits(.isHeader)
+                    HStack(spacing: theme.metrics.compactSpacing) {
+                        // The first view is the title, and only the title is the heading. A
+                        // trait on the whole band made a button in the band a heading too.
+                        ForEach(parts) { part in
+                            if part.id == parts.first?.id {
+                                part.accessibilityAddTraits(.isHeader)
+                            } else {
+                                part
+                            }
+                        }
+                    }
+                    .font(.subheadline.weight(.medium))
+                    .foregroundStyle(toned?.content ?? AnyShapeStyle(.primary))
+                    .padding(rowInsets)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(toned?.softFill ?? AnyShapeStyle(theme.surface))
+                    .overlay(alignment: .bottom) { rule(toned, axis: .horizontal) }
                 }
             }
 
