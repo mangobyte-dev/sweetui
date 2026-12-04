@@ -309,7 +309,7 @@ A patch release of the package. Foundations and items do not change, so every it
 
 - The `0.6.1` tool reports `0.6.0` (`sweetui --version`), and the Homebrew tap stays at `0.6.0`.
 - Verified with Xcode 27.1 and Swift 6.4. The package tests ran on macOS with `swift-sharing`
-  2.9.1, the tracked pin. One consumer (kutayib) ran its package tests and built for the simulator
+  2.9.1, the tracked pin. One consuming app ran its package tests and built for the simulator
   with `swift-sharing` 2.10.1 and TCA26 `main`. The Showcase UI suite did not run for this
   release, and no iOS consumer on `swift-sharing` 2.9.1 was built again.
 
